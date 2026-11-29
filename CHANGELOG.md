@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.120 - 2026-11-29
+
+- Tournament directors can read Active and Archived schedules and individual games, and add, change or cancel games. Archived games stay read-only. Team staff still decide whether to accept, and the assistant explains the effects before a change and stops without automatic retries or read-back when a reply is lost.
+
 ## 0.1.119 - 2026-11-27
 
 - Team staff can review and accept or decline a whole group of Tournament game requests. The guide explains when the Team's audience is notified, asks for fresh approval if the games change, and stops without automatic checks or retries when an answer is uncertain.
