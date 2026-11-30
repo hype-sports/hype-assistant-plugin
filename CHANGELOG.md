@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.124 - 2026-11-30
+
+- League parent/guardian, player-profile manager and family/friend invitations now check the exact recipients and addresses before asking for your yes. The check sends nothing; the assistant uses its short-lived confirmation to send only what you approved. Approving a roster import does not send invitations.
+
 ## 0.1.123 - 2026-11-30
 
 - Season schedule: cancelling a shared game uses `shared-game-cancel-v2`. When both teams must agree, it sends the other team a cancellation request and the game stays on both schedules until they accept; the assistant says "Cancellation requested." or "Event cancelled." from the returned answer.

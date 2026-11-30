@@ -4,7 +4,30 @@ Use [One review, one yes, all changes](../agents/hype.md#one-review-one-yes-all-
 
 For evaluation invitations, follow the [evaluation invitation workflow](../skills/run-evaluations/references/actions.md#8-evaluation-parentguardian-invitations). Keep the exact-target review, notice, no-duplicate and pacing safeguards. For evaluation invitations never ask for, show or guess an address: the recipient-address lines below (obtaining recipients from the person, showing each address being invited) and the one read after an unknown outcome do not apply, and league jobs, league allowance and individual invitation keys do not apply either.
 
-For invitation lists, including saved-import recipients, follow [Invitation jobs and safe progress](../skills/invite-families/references/reviewed-job.md): one whole-list start, requested known-job progress and optional reviewed cancellation, never legacy preview/send calls or per-parent checks. Its job-specific rules replace the individual-invitation checks below. For contacts from those same source rows, also follow [Same-row emergency contacts](../skills/invite-families/references/emergency-contacts.md): add-only, with no whole-list update fallback.
+For invitation lists, including saved-import recipients, follow [Invitation jobs and safe progress](../skills/invite-families/references/reviewed-job.md): one whole-list start, requested known-job progress and optional reviewed cancellation, never legacy preview/send calls or per-parent checks. Use the whole-list check below, not individual recipient checks. For contacts from those same source rows, also follow [Same-row emergency contacts](../skills/invite-families/references/emergency-contacts.md): add-only, with no whole-list update fallback.
+
+## Player and family invitations
+
+Before sending any of the six invitations below, check the exact people, addresses and scope. Show the user what will be sent and wait for one explicit yes. The check does not send, reserve delivery, or tell you whether anyone has an account. It is not the user's yes.
+
+After the yes, send exactly what was checked, with the returned `confirmationId`. The receipt expires after five minutes and can be used to start that send once. If any address, player, group, slot, row order or other input changes, or the check expires, check again and ask again. Never guess an address or look up an account to fill one in.
+
+| What the user wants to send                                           | Check first                                      | Then send                                  |
+| --------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
+| One League parent or guardian invitation entered by hand              | `league-player-guardian-invitation-create-check` | `league-player-guardian-invitation-create` |
+| One League parent or guardian invitation to an address from an import | `league-import-guardian-invitation-create-check` | `league-import-guardian-invitation-create` |
+| A player-profile owner invitation                                     | `owner-invitation-create-check`                  | `owner-invitation-create`                  |
+| A player-profile Friend invitation                                    | `player-friend-invitation-create-check`          | `player-friend-invitation-create`          |
+| League parent or guardian invitations in parts of up to 25            | `league-guardian-invitations-batch-send-check`   | `league-guardian-invitations-batch-send`   |
+| One League invitation job for a complete selection                    | `league-guardian-invitations-start-check`        | `league-guardian-invitations-start`        |
+
+The skills choose the path. Invitation lists and saved-import recipients always use one whole-list job (the last row), whatever their count; the skills here do not use the import-address or 25-part batch rows. Those rows are listed so a check is never skipped if one of those tools is ever called.
+
+For a batch, check each exact ordered part before asking for one yes for the full list. Send each part using its own confirmation. For a job, check the full ordered selection once and start one job with that confirmation; do not split it into parts. The advisory whole-list preview never replaces these checks.
+
+If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Send the same `confirmationId` with it; if the retry is refused because a confirmation is needed, check again and ask again. Never describe a check, a saved invitation or a queued job as proof of delivery.
+
+Do not use `division-missing-parents-invite` to send to an address the assistant supplied: it refuses until it gets its own check step. Ask the person to send that invitation from the Hype app, or, for a Division Admin, include it in the scoped checked whole-list job in `invite-families`; League staff can also use the checked League registration invitation above.
 
 ## Choose the contact tool before review
 
@@ -38,7 +61,7 @@ Show returned `remaining`, `limitedBy` and `availableAt`. At zero capacity name 
 
 For individual invitation/contact calls, recheck each target's authorized current state before writing. Compare against the reviewed state plus expected effects of earlier confirmed actions, not an outdated snapshot. New values/effects require revised review; failed or refused prerequisites block their dependent actions, not other approved independent work. Whole-list invitation jobs perform their own eligibility checks; do not add per-row readbacks.
 
-Call once per action in approved order. Every new individual guardian invitation gets its own fresh `request-key-new` key as `idempotencyKey`; retain it with exact inputs through any uncertainty. Never share keys, invent them or replace them after a lost reply. Missing keys block the send. Contact add/update take no key: do not request or add one.
+Call once per action in approved order. For covered League sends follow [Player and family invitations](#player-and-family-invitations) before review and send. Every new individual guardian invitation gets its own fresh `request-key-new` key as `idempotencyKey`; retain it with exact inputs through any uncertainty. Never share keys, invent them or replace them after a lost reply. Missing keys block the send. Contact add/update take no key: do not request or add one.
 
 After contact add, compare actual `{ added, skipped }` with the review before continuing dependent work. Unexpected counts do not identify which contacts were saved: inspect authorized state, report the mismatch and mark verification unresolved; never repair silently. Report skips separately from added contacts. Family takeover refuses that contact change, not unrelated approved targets.
 

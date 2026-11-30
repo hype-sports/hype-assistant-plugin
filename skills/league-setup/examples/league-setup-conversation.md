@@ -33,7 +33,7 @@ Creation makes the caller League Admin and Commissioner. Season is fixed after c
 
 **Commissioner:** Yes, create that league.
 
-_These are separate requests arriving over time, not a policy of one approval per setup step. For a single request covering the league, divisions and invitations, gather all choices and show the whole list once, then use one next-message yes for the exact sequence._
+_These are separate requests arriving over time, not a policy of one approval per setup step. For a single request covering the league and divisions, gather all choices and show the whole list once, then use one next-message yes for the exact sequence. Invitations to saved-import parents get their own check, review and next-message yes after the import._
 
 _Get `body.operationId` from `request-key-new` BEFORE the first confirmed send; never generate or rotate it inside a create. Missing, refused or malformed keys stop the create. Call `league-create` once with that key, keeping the exact body/key for a person-confirmed repeat under the shared fresh complete review and next-message yes. `replayed: true` reads CURRENT league detail under current rights for the same saved league, not a second one. Changed body or another caller refuses `IDEMPOTENCY_KEY_REUSED` (this key was used for a different request). `WRITE_OUTCOME_UNKNOWN` remains unknown: read current state under the workflow's recovery rule and decide with the person; never resend automatically or mint a replacement key. Read the returned id with `league-get` after clear success. Report the saved choice from its `hiddenFromPublic` (“Private: yes”); only when that field is absent, say “Private: yes — sent at creation, not confirmed”. In this example, observe no active divisions from `league-divisions-list`._
 
@@ -127,13 +127,13 @@ _Call `division-player-create` once; check its returned registration id with a p
 
 **Commissioner:** Invite Taylor Finch at taylor.finch@example.net as Rowan's parent/guardian.
 
-_Confirm registration/league ids and read `league-player-guardian-invitations-list`. Do not treat its address-free rows as proof of address-specific duplication or accepted guardian status._
+_Confirm registration/league ids and read `league-player-guardian-invitations-list`. Do not treat its address-free rows as proof of address-specific duplication or accepted guardian status. Before the send review, call `league-player-guardian-invitation-create-check` for that exact registration, league and address._
 
 **Assistant:** Invite **taylor.finch@example.net** as **parent/guardian of Rowan Finch's registration in Meadowbrook Youth League**? This attempts email and sends an in-app notice. A pending offer to that address would be replaced. Taylor must accept separately; no profile is created or linked.
 
 **Commissioner:** Yes.
 
-_Get a fresh key from `request-key-new`, then call `league-player-guardian-invitation-create` once with it as `idempotencyKey`; in this example, receive an invitation id and email-service acceptance, not mailbox delivery or guardian acceptance._
+_Get a fresh key from `request-key-new`, then call `league-player-guardian-invitation-create` once with it as `idempotencyKey`, the unchanged checked inputs and the returned `confirmationId`; in this example, receive an invitation id and email-service acceptance, not mailbox delivery or guardian acceptance._
 
 ## Read-only readiness
 
