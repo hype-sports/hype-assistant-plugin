@@ -98,7 +98,7 @@ Group approval grants eligible waiting players' access, with possible profile-li
 
 Player lists return `{items, page, pageSize, total}` with registration IDs, first/last names, division labels and status only. No contacts, birth dates, photos or evaluation details. A search may match fields not returned; do not infer those fields. Empty/partial pages prove no census and grant no access; no automatic traversal or enrichment. League staff status does not substitute for the exact Division Admin appointment required by `division-registration-read`.
 
-Create league parent invitations through [league-setup](../../league-setup/SKILL.md#5-register-players-invite-parentsguardians) or [invite-families](../../invite-families/SKILL.md), not a duplicate send workflow here. Those skills cover supplied-address checks, required `request-key-new` keys, shared list approval, replacement/replay and recipient ordering. Imports preserve both parents; include requested invitations explicitly in the same review, never infer consent for omitted sends.
+Create league parent invitations through [league-setup](../../league-setup/SKILL.md#5-register-players-invite-parentsguardians) or [invite-families](../../invite-families/SKILL.md), not a duplicate send workflow here. Those skills cover supplied-address checks, required `request-key-new` keys, shared list approval, replacement/replay and recipient ordering. Imports preserve both parents. An import review never covers invitations: saved-import parents get their own check, review and next-message yes after the import ([league-setup](../../league-setup/SKILL.md#invite-the-saved-import-parents)); never infer consent for omitted sends.
 
 ## Team acceptance with a profile
 
