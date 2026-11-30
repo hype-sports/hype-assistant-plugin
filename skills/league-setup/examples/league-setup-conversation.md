@@ -127,13 +127,13 @@ _Call `division-player-create` once; check its returned registration id with a p
 
 **Commissioner:** Invite Taylor Finch at taylor.finch@example.net as Rowan's parent/guardian.
 
-_Confirm registration/league ids and read `league-player-guardian-invitations-list`. Do not treat its address-free rows as proof of address-specific duplication or accepted guardian status._
+_Confirm registration/league ids and read `league-player-guardian-invitations-list`. Do not treat its address-free rows as proof of address-specific duplication or accepted guardian status. Before the send review, call `league-player-guardian-invitation-create-check` for that exact registration, league and address._
 
 **Assistant:** Invite **taylor.finch@example.net** as **parent/guardian of Rowan Finch's registration in Meadowbrook Youth League**? This attempts email and sends an in-app notice. A pending offer to that address would be replaced. Taylor must accept separately; no profile is created or linked.
 
 **Commissioner:** Yes.
 
-_Get a fresh key from `request-key-new`, then call `league-player-guardian-invitation-create` once with it as `idempotencyKey`; in this example, receive an invitation id and email-service acceptance, not mailbox delivery or guardian acceptance._
+_Get a fresh key from `request-key-new`, then call `league-player-guardian-invitation-create` once with it as `idempotencyKey`, the unchanged checked inputs and the returned `confirmationId`; in this example, receive an invitation id and email-service acceptance, not mailbox delivery or guardian acceptance._
 
 ## Read-only readiness
 
