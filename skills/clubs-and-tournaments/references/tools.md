@@ -111,7 +111,7 @@ Use the live schema for optional details. Never guess a `savedPlace` reference o
 
 Follow [One review, one yes, all changes](../../../agents/hype.md#one-review-one-yes-all-changes) and the [skill's unknown-outcome rule](../SKILL.md#unclear-outcome-report-unknown-never-probe-or-resend). Writes return a saved game summary, not acceptance or notice delivery. Get a fresh `opId` from `request-key-new` for each new write and retain it with the exact input. No automatic retry, follow-up read, polling or chaining. For a separately requested exact repeat, keep the identical input and original `opId` under the shared recovery rule.
 
-On `EVENT_STALE`, stop that action. For an ordinary revision mismatch, a later change needs a separately requested fresh read and shared review. If an original Team entry or season is no longer current (server reason: “The original Tournament entries changed.”), report the refusal; a fresh read cannot fix it. The tool may show the same generic `EVENT_STALE` reply for both cases. Do not guess which one happened or promise a reload will fix it.
+On `EVENT_STALE`, stop that action. The tool gives the same generic reply whether the game's revision changed or an original Team entry or season is no longer current. Do not guess the cause. A fresh read may not fix it, so do not promise that reloading will. A later change needs a separately requested fresh read and shared review.
 
 ## Team Tournament game requests
 
