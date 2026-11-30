@@ -21,11 +21,13 @@ After the yes, send exactly what was checked, with the returned `confirmationId`
 | League parent or guardian invitations in parts of up to 25            | `league-guardian-invitations-batch-send-check`   | `league-guardian-invitations-batch-send`   |
 | One League invitation job for a complete selection                    | `league-guardian-invitations-start-check`        | `league-guardian-invitations-start`        |
 
+The skills choose the path. Invitation lists and saved-import recipients always use one whole-list job (the last row), whatever their count; the skills here do not use the import-address or 25-part batch rows. Those rows are listed so a check is never skipped if one of those tools is ever called.
+
 For a batch, check each exact ordered part before asking for one yes for the full list. Send each part using its own confirmation. For a job, check the full ordered selection once and start one job with that confirmation; do not split it into parts. The advisory whole-list preview never replaces these checks.
 
 If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Never describe a check, a saved invitation or a queued job as proof of delivery.
 
-Do not use `division-missing-parents-invite` to send to an assistant-supplied address on the manual League path. For one hand-entered League address, use the checked League registration invitation above.
+Do not use `division-missing-parents-invite` to send to an address the assistant supplied: it refuses until it gets its own check step. Ask the person to send that invitation from the Hype app; League staff can instead use the checked League registration invitation above.
 
 ## Choose the contact tool before review
 
