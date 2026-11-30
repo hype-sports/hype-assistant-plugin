@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.123 - 2026-11-30
+
+- Season schedule: cancelling a shared game uses `shared-game-cancel-v2`. When both teams must agree, it sends the other team a cancellation request and the game stays on both schedules until they accept; the assistant says "Cancellation requested." or "Event cancelled." from the returned answer.
+
 ## 0.1.122 - 2026-11-29
 
 - Tournament directors can archive, restore or unarchive a Schedule game. The assistant distinguishes the director's Schedule from the viewer's and explains what each change does to Team requests and notices.
