@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.121 - 2026-11-29
+
+- Match or unmatch typed-in players privately and search for players you can pick. Searching never adds a player.
+- Check, send, answer, leave or cancel evaluation parent/guardian invitations. Before sending, the assistant names the players with no email on file and points you to the Hype app to add it. Invitations use only saved addresses.
+
 ## 0.1.120 - 2026-11-29
 
 - Tournament directors can read Active and Archived schedules and individual games, and add, change or cancel games. Archived games stay read-only. Team staff still decide whether to accept, and the assistant explains the effects before a change and stops without automatic retries or read-back when a reply is lost.

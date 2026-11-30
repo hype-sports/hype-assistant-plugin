@@ -1,6 +1,6 @@
 ---
 name: run-evaluations
-description: 'This skill should be used for "enter tryout scores", "score a typed-in player", "set a Hand-set score", "save a private note", "share my scores", "change notes on a share", "stop sharing", "change evaluation players", "start an evaluation", "add an evaluation date", "choose my evaluation for a draft" or "mark or clear attendance". It owns evaluation changes; review-evaluations owns result reading, rankings, attendance reports and exports, and run-a-draft owns draft picks and settings.'
+description: 'This skill should be used for "enter tryout scores", "score a typed-in player", "set a Hand-set score", "save a private note", "share my scores", "change notes on a share", "stop sharing", "change evaluation players", "match or unmatch a typed-in player", "find players I can pick", "invite parents to this evaluation", "who has an email on file", "show, accept, decline, leave or cancel an evaluation invitation", "start an evaluation", "add an evaluation date", "choose my evaluation for a draft" or "mark or clear attendance". It owns evaluation changes, player matching and discovery, and evaluation invitations; review-evaluations owns result reading, rankings, attendance reports and exports, and run-a-draft owns draft picks and settings.'
 ---
 
 # Run evaluations
@@ -26,7 +26,7 @@ Stop the affected action plainly if a required tool is missing, the exact target
 
 Each coach's scores and notes are private unless that coach chooses to share them. Commissioner or staff status alone grants no access to another coach's sheet. A received share is not an own sheet and cannot be edited or re-shared. List management, scoring, starting a division evaluation and a draft coach seat have different rights; a successful read or a capability flag is not permission for a later write.
 
-Treat closed or archived evaluations as refusing new changes; do not offer to bypass that state or reopen them here. Also stop for retained/read-only sheets and removed/read-only player entries. Deliberately leave category editing and closing to the Hype app. The `evaluation-event-archive` and `evaluation-event-restore` tools exist, but this skill deliberately leaves archiving and restoring to the app too: do those actions in the Hype app, not here. Attendance is supported below.
+Treat closed or archived evaluations as refusing new changes; never bypass a refusal or reopen them here. A requested unmatch, invitation decline, leave or cancellation after closing still follows its own live checks. Stop for retained/read-only sheets and removed/read-only player entries. Deliberately leave category editing and closing to the Hype app. The `evaluation-event-archive` and `evaluation-event-restore` tools exist, but this skill deliberately leaves archiving and restoring to the app too: do those actions in the Hype app, not here. Attendance is supported below.
 
 Catalog operations below use `catalogVersion: 1`, subject to the discovered schema; `request-key-new` instead takes only `{}`. Put route identities in `pathParams`, filters in `query` and changes in `body` only where listed. Never interchange event, evaluation, saved dataset, participant, registration, draft or share IDs. Take every saved ID from permitted Hype reads, never ask the person to type one. Ask before additional pages; do not page automatically.
 
@@ -48,9 +48,11 @@ Read the matching [action details](references/actions.md) before preparing input
 
 - Score a player, set a Hand-set score or save a private note: section 2.
 - Share scores, change included notes or stop a share: section 3.
-- Change the evaluation's player list: section 4; discover manageable evaluations above even without a private sheet.
+- Change the evaluation's player list or find players the person can pick: section 4; discovery alone does not add players.
 - Start an evaluation or add a date: section 5; league authority and Division Admin creation return different results.
 - Choose the evaluation shown privately in a draft: section 6.
+- Read, set or clear private player matches: section 7.
+- Check or send evaluation parent/guardian invitations, or list, answer, leave or cancel one: section 8. Name the players with no email on file before the send review. Use only saved addresses; add missing addresses in the Hype app before inviting.
 
 Never infer approval from the [worked examples](examples/example.md). They illustrate one action, not authorization to run it.
 
@@ -66,16 +68,17 @@ After an unclear result, keep the exact original request/key and stop. The score
 
 ## 4. Unknown outcomes and refusals
 
-Never automatically retry a call, replace its key, poll, compensate or add an unreviewed change. On a timeout, interruption, missing/malformed reply or unknown-outcome answer, stop and say: **The outcome is unknown. The change may already have happened.** Read only the affected item or its exact operation receipt once through the appropriate supported authorized check below, then report current state or the validated receipt and remaining unknowns. No extra approval is needed for this narrow inspection; no wider lists or additional reads. If no such check exists, keep the result unknown and use the app. Do not say nothing changed or assume failure means rollback.
+Never automatically retry a call, replace its key, poll, compensate or add an unreviewed change. On a timeout, interruption, missing/malformed reply or unknown-outcome answer, stop and say: **The outcome is unknown. The change may already have happened.** Only where allowed below, read the affected item or its exact operation receipt once through the supported authorized check, then report current state or the validated receipt and remaining unknowns. No extra approval is needed for this narrow inspection; no wider lists or additional reads. If no such check exists, keep the result unknown and use the app. Do not say nothing changed or assume failure means rollback.
 
 Use only the appropriate supported check:
 
 - For category scores (including participant scores), hand overalls and notes, use `my-private-evaluation-write-receipt-read`, `pathParams: { operationId }`, no query/body, with the original operation ID. Match operation kind, dataset/player/category and resulting revision to the original request. A receipt has no score values or note text and is not current state; `receipt: null` is not proof of rollback. A typed-in player's receipt (score, Hand-set score or note) may use its participant token internally; never guess a registration from it.
 - For a private draft choice only, use `my-draft-private-evaluation-write-receipt-read`, `pathParams: { id: draftId, operationId }`, original query, no body. Match draft, source and revisions. Null is not rollback; a receipt is not the current choice.
 - For sharing, player lists, setup or dates, inspect only the affected item once if a supported authorized item read exists; otherwise keep the result unknown and use the app rather than scan recipients, player lists, events or candidates. Missing rows or similar titles do not establish the earlier outcome. Any later requested opening/setup refresh must be included with its catch-up effects in a fresh complete review, not used as a recovery probe. Ordinary reads otherwise remain only on request.
+- For private match changes and all evaluation invitation writes, stop without a read-back or retry. Report the outcome as unknown; matches, status and inbox reads are not receipts. Retain the original inputs and leave any next action to a separate request, fresh review and yes.
 
 If the person deliberately asks to repeat a keyed operation, require a fresh complete review of the original exact request and its risks and a yes in the person's next message and keep the original account, path, query, operation ID and exact body unchanged. Never reuse a key for changed input or invent a new key to resolve an unknown result. Do not promise a first-result receipt for sharing. Notes-set and stop have no key: check first, explain the remaining uncertainty and obtain a new exact approval before any further action.
 
 On stale, closed, archived, busy, validation, access or not-found refusals, explain in plain words and stop; do not probe other IDs or infer hidden records. Respect a supplied wait time and ask before resuming, never poll. Stay within the shared per-account MCP request allowance (Hype sets it and can change it), shared with discovery and other sessions.
 
-End with confirmed actions, refused or unknown outcomes and anything not attempted. Use “player”, “parent/guardian”, “Hand-set score” and “Calculated average”. Keep error codes, IDs and keys out of coach-facing summaries unless the person asks for an ID.
+End with confirmed actions, refused or unknown outcomes and anything not attempted. Use “player”, “parent/guardian”, “Hand-set score” and “Calculated average”. Keep error codes and keys out of coach-facing summaries. Keep IDs out too; only outside private matching, player discovery and evaluation invitations may an ID be shown, and only when the person asks for it.
