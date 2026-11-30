@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "hype",
-      "version": "0.1.122",
+      "version": "0.1.123",
       "description": "Ask about your Hype leagues and teams, then review and approve the complete list before changes.",
       "category": "productivity",
       "source": "./"
