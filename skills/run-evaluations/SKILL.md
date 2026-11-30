@@ -81,4 +81,4 @@ If the person deliberately asks to repeat a keyed operation, require a fresh com
 
 On stale, closed, archived, busy, validation, access or not-found refusals, explain in plain words and stop; do not probe other IDs or infer hidden records. Respect a supplied wait time and ask before resuming, never poll. Stay within the shared per-account MCP request allowance (Hype sets it and can change it), shared with discovery and other sessions.
 
-End with confirmed actions, refused or unknown outcomes and anything not attempted. Use “player”, “parent/guardian”, “Hand-set score” and “Calculated average”. Keep error codes, IDs and keys out of coach-facing summaries. For workflows other than private matching, player discovery and evaluation invitations, an ID may be shown only if the person asks for it.
+End with confirmed actions, refused or unknown outcomes and anything not attempted. Use “player”, “parent/guardian”, “Hand-set score” and “Calculated average”. Keep error codes and keys out of coach-facing summaries. Keep IDs out too; only outside private matching, player discovery and evaluation invitations may an ID be shown, and only when the person asks for it.
