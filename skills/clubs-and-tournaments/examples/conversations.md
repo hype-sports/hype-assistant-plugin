@@ -42,7 +42,7 @@ Get a fresh `idempotencyKey` from `request-key-new` for this deliberate send. Af
 
 ## “Remove Mira as a Club Admin”
 
-Read `club-staff-list` and select Mira Finch's returned `userId`. Preview the exact Club and person: Mira loses Club Admin access and Club Admin invitations she sent can no longer be accepted; staff history stays, and the Club, Teams and other Admins remain. Under the shared list approval, call `club-admin-remove` once. Only `{ removed: true }` confirms removal. Never use it to leave yourself; do that in the app. Removing another Tournament Admin is not available in the assistant or the app yet. A lost reply stays unknown: stop without scanning staff or removing again.
+Read `club-staff-list` and select Mira Finch's returned `userId`. Preview the exact Club and person: Mira loses Club Admin access and Club Admin invitations she sent can no longer be accepted; staff history stays, and the Club, Teams and other Admins remain. Under the shared list approval, call `club-admin-remove` once. Only `{ removed: true }` confirms removal. Never use it to leave yourself. For a requested departure from your own Admin role, use `club-staff-leave` for a Club or `tournament-admin-leave` for a Tournament. Removing another Tournament Admin is not available in the assistant or the app yet. A lost reply stays unknown: stop without scanning staff or removing again.
 
 ## “Delete Cedar Hollow Club — I created it by mistake”
 

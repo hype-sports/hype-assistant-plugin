@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.122 - 2026-11-29
+
+- Tournament directors can archive, restore or unarchive a Schedule game. The assistant distinguishes the director's Schedule from the viewer's and explains what each change does to Team requests and notices.
+- Club and Tournament Admins can leave their own role without changing other Admins or Teams. The last active Admin must wait for another Admin to accept before leaving.
+
 ## 0.1.121 - 2026-11-29
 
 - Match or unmatch typed-in players privately and search for players you can pick. Searching never adds a player.
