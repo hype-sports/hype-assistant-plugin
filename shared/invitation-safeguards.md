@@ -25,9 +25,9 @@ The skills choose the path. Invitation lists and saved-import recipients always 
 
 For a batch, check each exact ordered part before asking for one yes for the full list. Send each part using its own confirmation. For a job, check the full ordered selection once and start one job with that confirmation; do not split it into parts. The advisory whole-list preview never replaces these checks.
 
-If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Never describe a check, a saved invitation or a queued job as proof of delivery.
+If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Send the same `confirmationId` with it; if the retry is refused because a confirmation is needed, check again and ask again. Never describe a check, a saved invitation or a queued job as proof of delivery.
 
-Do not use `division-missing-parents-invite` to send to an address the assistant supplied: it refuses until it gets its own check step. Ask the person to send that invitation from the Hype app; League staff can instead use the checked League registration invitation above.
+Do not use `division-missing-parents-invite` to send to an address the assistant supplied: it refuses until it gets its own check step. Ask the person to send that invitation from the Hype app, or, for a Division Admin, include it in the scoped checked whole-list job in `invite-families`; League staff can also use the checked League registration invitation above.
 
 ## Choose the contact tool before review
 
