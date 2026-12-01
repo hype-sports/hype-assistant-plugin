@@ -106,7 +106,7 @@ _Call `division-admin-invite` once; treat the returned invitation id as an offer
 
 _First use `division-players-lookup`; in this example, observe no matching unarchived registration. Explain the limits and ask for required details, without collecting optional contacts for readiness._
 
-**Commissioner:** Rowan Finch, male, born May 14, 2019. Did not come to evaluations. No optional contacts or evaluation number.
+**Commissioner:** Rowan Finch, male, born May 14, 2019. No optional contacts or evaluation number.
 
 **Assistant:** Add this registration to **8U Boys**, Meadowbrook Youth League, Spring 2027?
 
@@ -115,7 +115,6 @@ _First use `division-players-lookup`; in this example, observe no matching unarc
 | First / last name | Rowan / Finch |
 | Gender | Male |
 | Birth date | May 14, 2019 — please check this date |
-| Came to evaluations | No |
 | Parent email / phone | Not supplied |
 | Evaluation number / exception approval | Not supplied |
 
