@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.126 - 2026-12-01
+
+- Invitations: if you take more than five minutes to approve a long list, the assistant checks it again, tells you nothing was sent yet, and asks for one more yes when the list is unchanged. If anything changed, it shows what changed first.
+
 ## 0.1.125 - 2026-12-01
 
 - Season schedule: list shared-game cancellation requests, accept or decline a request sent to your team, or withdraw one your team sent. Each decision needs your confirmation. If a cancellation reply is unclear, the assistant checks requests for that game and tells you what it can verify.
