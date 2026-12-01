@@ -4,7 +4,7 @@ All notable changes to this plugin are documented here, following [Keep a Change
 
 ## 0.1.126 - 2026-12-01
 
-- Invitations: if you take more than five minutes to approve a long list, the assistant checks it again, tells you nothing was sent yet, and asks for one more yes when the list is unchanged. If anything changed, it shows what changed first.
+- Invitations: if you take more than five minutes to approve a long list, the assistant checks it again, tells you nothing was sent yet, and shows the unchanged list again and asks for one more yes. If anything changed, it shows what changed first. A send whose answer was lost still reports its outcome as unknown.
 
 ## 0.1.125 - 2026-12-01
 
