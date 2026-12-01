@@ -76,7 +76,7 @@ Include all Club/Tournament changes, targets, exact values, effects and notifica
 
 ## Unclear outcome: report unknown, never probe or resend
 
-On `WRITE_OUTCOME_UNKNOWN`, `CLUB_OVERVIEW_SAVE_UNKNOWN`, timeout, lost/malformed reply, interruption or failed requested verification, stop further changes and say the action may have happened. Retain exact inputs, IDs and keys. Never automatically read back, scan lists, resend, compensate, replace records, change keys or poll.
+On `WRITE_OUTCOME_UNKNOWN`, `CLUB_OVERVIEW_SAVE_UNKNOWN`, `TOURNAMENT_OVERVIEW_SAVE_UNKNOWN`, timeout, lost/malformed reply, interruption or failed requested verification, stop further changes and say the action may have happened. Retain exact inputs, IDs and keys. Never automatically read back, scan lists, resend, compensate, replace records, change keys or poll.
 
 Only a separately requested fresh authorized read may inform a later decision: Overview and editor for an Overview save; `tournament-bracket-read` for a bracket; the relevant entry list for a Team-entry action; `club-lifecycle-read` for the exact Club; or an ordinary supported detail/read tool for another known target. Tournament creation has a retained ID for a requested `tournament-setup-read`; Club Team creation has no retained ID before a confirmed response, so do not guess from a name. Note dismissal has no single-note read. Broader lists are not automatic recovery probes.
 

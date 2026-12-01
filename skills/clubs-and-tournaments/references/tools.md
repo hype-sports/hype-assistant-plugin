@@ -188,7 +188,7 @@ Read the page and editor before saving. Use the exact revision (null only when t
 
 ## Tournament Overview
 
-The same five operations exist for a Tournament, for current Tournament Admins only: `tournament-overview-get`, `tournament-overview-editor-get`, `tournament-overview-block-body-get`, `tournament-overview-block-archived-body-get` and `tournament-overview-save`. Inputs match the Club rows with `pathParams.id` set to the `tournamentId`, and every Club Overview rule above applies. A stale revision returns `TOURNAMENT_OVERVIEW_CHANGED`; an uncertain save, including `TOURNAMENT_OVERVIEW_SAVE_UNKNOWN` or `WRITE_OUTCOME_UNKNOWN`, stays unknown with no resend.
+The same five operations exist for a Tournament, for current Tournament Admins only: `tournament-overview-get`, `tournament-overview-editor-get`, `tournament-overview-block-body-get`, `tournament-overview-block-archived-body-get` and `tournament-overview-save`. Inputs, including every save body field, are the same as the Club rows with `pathParams.id` set to the `tournamentId`; all five, reads included, are for current Tournament Admins only. Every Club Overview rule above applies. A stale revision returns `TOURNAMENT_OVERVIEW_CHANGED`; an uncertain save, including `TOURNAMENT_OVERVIEW_SAVE_UNKNOWN` or `WRITE_OUTCOME_UNKNOWN`, stays unknown with no resend.
 
 ## Prepare fields without inventing choices
 
