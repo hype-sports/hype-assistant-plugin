@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.127 - 2026-12-01
+
+- Tournaments: a Tournament Admin can read and edit the Tournament Overview page, the same way as a Club Overview. The assistant shows the exact edits and waits for a yes before it saves once.
+
 ## 0.1.126 - 2026-12-01
 
 - Invitations: if you take more than five minutes to approve a long list, the assistant checks it again, tells you nothing was sent yet, and shows the unchanged list again and asks for one more yes. If anything changed, it shows what changed first. A send whose answer was lost still reports its outcome as unknown.
