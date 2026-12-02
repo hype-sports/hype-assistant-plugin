@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.129 - 2026-12-02
+
+- Notification settings: the assistant shows and can change the Event reminders switch ("Before events you're invited to"). It is one switch that turns both the bell and push reminders on or off, the same as in the app.
+
 ## 0.1.128 - 2026-12-01
 
 - League setup: the assistant no longer sends the retired "attended" value when it adds a player or imports a roster. Attendance is recorded on the evaluation itself. Roster imports now say plainly that an evaluation number column must be removed first.
