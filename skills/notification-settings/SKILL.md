@@ -33,7 +33,7 @@ Before the first read, explain that it may save default settings without replaci
 
 ## 2. Show current choices and limits
 
-When showing results, mention once that the first read may save default settings without replacing existing choices. Show each returned category as a row with In-app, Push and Email On/Off columns, using the app's labels: League updates, Team updates, Draft updates, Evaluation updates and System updates. Label a returned Constraint category Draft setup rules and explain that this category is not shown in the app; do not invent an app control for it. Show Messages separately with In-app and Push only; it has no Email switch. Show the global email switch as well. Do not invent an Events or Invitations settings category, assume missing values are off, or silently map a broad request like “turn off everything.” Ask which returned settings the person means.
+When showing results, mention once that the first read may save default settings without replacing existing choices. Show each returned category except Messages and Reminder as a row with In-app, Push and Email On/Off columns, using the app's labels: League updates, Team updates, Draft updates, Evaluation updates and System updates. Label a returned Constraint category Draft setup rules and explain that this category is not shown in the app; do not invent an app control for it. Show Messages separately with In-app and Push only; it has no Email switch. Show a returned Reminder category separately too, like Messages, as **Event reminders** ("Before events you're invited to") with one On/Off switch: its `inApp` value turns both the bell and push reminders on or off together; it has no separate Push or Email switch. If it is not returned, do not offer it. Show the global email switch as well. Event reminders is the only event setting; do not invent any other Events or an Invitations settings category, assume missing values are off, or silently map a broad request like “turn off everything.” Ask which returned settings the person means.
 
 Explain plainly:
 
@@ -46,7 +46,7 @@ If the person requests quiet hours or a timezone change, show current `quietHour
 
 ## 3. Show only the requested change, then wait
 
-Build the smallest update allowed by the live schema. Category/channel switches merge: send only the requested category and channel fields. Messages has only `inApp` and `push`. Global `emailEnabled` is separate. Do not resend the whole returned settings object or change other switches, timezone or quiet hours as a side effect.
+Build the smallest update allowed by the live schema. Category/channel switches merge: send only the requested category and channel fields. Messages has only `inApp` and `push`. Event reminders has only `inApp` (`categories.reminder.inApp`), which covers both the bell and push; never send `push` or `email` for it. Global `emailEnabled` is separate. Do not resend the whole returned settings object or change other switches, timezone or quiet hours as a side effect.
 
 Show every affected category/channel with **Before → After**, plus any requested global email, timezone or full quiet-hours interval. State which settings remain unchanged and any delivery limit above that applies. If the requested values already match, say no save is needed. Include all requested setting changes in the shared complete review and single next-message yes. Do not ask again per category or setting; changed scope, values or effects need a revised complete review and next-message yes.
 
