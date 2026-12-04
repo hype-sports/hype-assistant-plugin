@@ -58,7 +58,7 @@ Resolve the exact team; read its role from `my-home-entities-list` and proceed o
 
 **Person:** Yes.
 
-Get a fresh key from `request-key-new` (input `{}`), send it as `idempotencyKey` and call once with `confirmationId`. With `{ id, recipientMode: "email", email: "not_sent", overlaps: [] }`, say the invitation was created and is waiting for Robin's answer, but email was not sent. Do not create again or send a separate message.
+Get a fresh key from `request-key-new` (input `{}`), send it as `idempotencyKey` and call once with `confirmationId`. With `{ id, recipientMode: "email", email: "not_sent" }`, say the invitation was created and is waiting for Robin's answer, but email was not sent. Do not create again or send a separate message.
 
 **Person:** Resend it.
 
