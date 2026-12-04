@@ -7,7 +7,6 @@ All notable changes to this plugin are documented here, following [Keep a Change
 - Team staff, follower and roster guardian invites, Club and Tournament Admin invites, and Division Admin and League staff email invites now check the exact address and recipient first, then wait for a yes in the next message before sending. Create Division teams with a request key and invite coaches separately from the team.
 - Evaluation invitation status returns a saved email or no address in place of the old yes/no flag, only for players the requester manages. Show the saved address only to the requester.
 - Tournament event cards can show the owner by name without a team ID when the reader cannot open either team in the game.
-
 - Team management explains how to fix a missing sport and when a locked uniform order stops jersey edits. Draft guidance explains when Undo can reopen a finish before rosters go out.
 
 ## 0.1.129 - 2026-12-02

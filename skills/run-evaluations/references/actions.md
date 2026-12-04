@@ -88,4 +88,4 @@ For the four writes below, include the exact invitation and effect in the shared
 | `evaluation-guardian-invitation-leave` | Ends the recipient's own accepted evaluation access, even after closing. Keeps the player, invitation history and coach scores. |
 | `evaluation-guardian-invitation-cancel` | A current manager cancels a pending, expired or accepted invitation, ending any access it granted, even after closing. A declined invitation is unchanged. Keeps the player and coach scores. |
 
-Decline, leave and cancellation acknowledge with `{}`. None of these invitation writes takes an operation key. An unclear answer stays unknown: stop writes without a status check, inbox lookup, retry or resend. Keep IDs, codes and addresses out of the person's review and reports.
+Decline, leave and cancellation acknowledge with `{}`. None of these invitation writes takes an operation key. An unclear answer stays unknown: stop writes without a status check, inbox lookup, retry or resend. Keep IDs, codes and addresses out of the person's review and reports; the one exception is a `savedEmail` shown to the manager as the status-read rule above allows.
