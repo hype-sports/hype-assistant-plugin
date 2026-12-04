@@ -12,7 +12,7 @@ A result with an invitation ID and `email: "not_sent"` means: “Alex is invited
 
 ## Invite an Admin with a separate title
 
-The caller requests an Admin invitation for Sam Vale with the display title Registrar. Read current authorized scope/staff; review **Admin: yes; Title: Registrar**, exact league and directly supplied address. Explain that the Admin grant is independent of the title and begins only on recipient acceptance. After yes in the person's next message, get a fresh key and call `league-staff-invite` once with `makeOwner: true` and the approved title. Never silently turn an ordinary Commissioner offer into an Admin offer.
+The caller requests an Admin invitation for Sam Vale with the display title Registrar. Read current authorized scope/staff; run the [shared invitation check](../../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations) before reviewing **Admin: yes; Title: Registrar**, exact league and directly supplied address. Explain that the Admin grant is independent of the title and begins only on recipient acceptance. After yes in the person's next message, get a fresh key and call `league-staff-invite` once with the returned `confirmationId`, `makeOwner: true` and the approved title. Never silently turn an ordinary Commissioner offer into an Admin offer.
 
 ## Change a label without removing membership
 

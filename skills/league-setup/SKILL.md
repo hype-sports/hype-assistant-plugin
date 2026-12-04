@@ -54,6 +54,8 @@ Ask for structured age group and gender; never infer either from a name. Use the
 
 Review all [division-creation fields](references/tools-and-rules.md#division-creation), matching division/new-team age groups, players-per-team and an explicit exception choice. **`league-division-create` also creates Team 1 through Team N without coaches, in one transaction.** Include that exact count/effect in the yes; there is no initial team-name field. Existing teams are not attached. Leave renaming to each team, outside this skill. Read the returned division after clear success; configured team count is not actual placement or coaching.
 
+For one new named team in an existing division, use `division-team-create`, not membership placement. Review the exact division, name and season; follow the [shared coach invitation rule](../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations) for the request key and separate coach invite.
+
 ## 3. Fix a league's or division's details
 
 Read the exact `league-get`/`division-get` immediately before editing. Show old/new values, required unchanged values and known derived-name effects. After yes, call `league-update`/`division-update` once, read that same ID and compare saved values. Never silently repair a discrepancy.

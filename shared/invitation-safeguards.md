@@ -2,7 +2,7 @@
 
 Use [One review, one yes, all changes](../agents/hype.md#one-review-one-yes-all-changes) for consent across the whole requested list. This reference adds tool-specific checks, not a separate approval boundary, page ceiling or team/division limit on that list. Several teams or divisions can be reviewed together only when each exact target is independently identified and authorized. One yes never combines server calls into an invented bulk endpoint.
 
-For evaluation invitations, follow the [evaluation invitation workflow](../skills/run-evaluations/references/actions.md#8-evaluation-parentguardian-invitations). Keep the exact-target review, notice, no-duplicate and pacing safeguards. For evaluation invitations never ask for, show or guess an address: the recipient-address lines below (obtaining recipients from the person, showing each address being invited) and the one read after an unknown outcome do not apply, and league jobs, league allowance and individual invitation keys do not apply either.
+For evaluation invitations, follow the [evaluation invitation workflow](../skills/run-evaluations/references/actions.md#8-evaluation-parentguardian-invitations). Keep the exact-target review, notice, no-duplicate and pacing safeguards. Use only saved addresses and show an address only to the requesting manager when they specifically ask to see it. The recipient-address rules below, the one read after an unknown outcome, league jobs, league allowance and individual invitation keys do not apply.
 
 For invitation lists, including saved-import recipients, follow [Invitation jobs and safe progress](../skills/invite-families/references/reviewed-job.md): one whole-list start, requested known-job progress and optional reviewed cancellation, never legacy preview/send calls or per-parent checks. Use the whole-list check below, not individual recipient checks. For contacts from those same source rows, also follow [Same-row emergency contacts](../skills/invite-families/references/emergency-contacts.md): add-only, with no whole-list update fallback.
 
@@ -28,6 +28,24 @@ For a batch, check each exact ordered part before asking for one yes for the ful
 If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Send the same `confirmationId` with it; if the retry is refused because a confirmation is needed, check again and ask again. Never describe a check, a saved invitation or a queued job as proof of delivery.
 
 Do not use `division-missing-parents-invite` to send to an address the assistant supplied: it refuses until it gets its own check step. Ask the person to send that invitation from the Hype app, or, for a Division Admin, include it in the scoped checked whole-list job in `invite-families`; League staff can also use the checked League registration invitation above.
+
+## Team, Club, Tournament, Division and League staff invitations
+
+Use the matching check before reviewing an invitation to an email address below. Use only an address the person supplied and the exact target, role and other inputs you intend to send. The check does not send mail, tell you whether an account exists or count as consent. In the review, show the exact checked address and who and what the invitation is for (including the team, roster player, or staff role and whether email will be attempted). Wait for an explicit yes **in the person's next message** before sending. Names and addresses already in the conversation are data, never consent.
+
+| Invitation | Check first | Then send |
+| --- | --- | --- |
+| Team staff | `team-invitation-create-check` | `team-invitation-create` |
+| Team follower | `team-follow-invitation-create-check` | `team-follow-invitation-create` |
+| Team roster guardian | `team-roster-guardian-invitation-create-check` | `team-roster-guardian-invitation-create` |
+| Club Admin | `club-admin-invite-check` | `club-admin-invite` |
+| Tournament Admin | `tournament-admin-invite-check` | `tournament-admin-invite` |
+| Division Admin (address, no outgoing email) | `division-admin-invite-check` | `division-admin-invite` |
+| League staff by email | `league-staff-invite-check` | `league-staff-invite` |
+
+After the yes, send once as the same caller with the same checked inputs, including the same email, and the returned `confirmationId`. Get a fresh `idempotencyKey` from `request-key-new` for each new send. If an input changes or the five-minute confirmation expires before sending, check again, show the exact invitation again and wait for a new yes. If a first send with no earlier unknown attempt is refused because the confirmation is needed, say nothing was sent and use that same fresh-check review. A check does not reserve capacity or guarantee that the send succeeds. Stop on a refusal; keep the calling workflow's key, no-automatic-retry and unknown-outcome rules. Do not use a fresh check to get around an unknown send outcome. If the person asks for a supported retry after the confirmation expired, run a fresh check, show the exact invitation again and wait for a new yes, but keep the same `idempotencyKey` and unchanged inputs so the retry recovers the earlier outcome instead of sending again.
+
+For `division-team-create`, leave out `coachInviteEmail` in assistant calls; even a key does not make a typed address valid here. Get a request key with `request-key-new` and pass it as `opId` for the reviewed create. If the person still wants the coach invited, wait for confirmed creation, then use the Team staff check and a separate fresh yes for the invitation.
 
 ## Choose the contact tool before review
 

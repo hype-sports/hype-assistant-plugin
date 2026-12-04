@@ -53,7 +53,7 @@ _Get a new key; send `draft-queue-reorder` with the complete ordered list, selec
 
 _Read room and pool; in this illustration Falcons have round 1, pick 1, Rowan is eligible, and the caller is Falcons' current lead._
 
-**Assistant:** Falcons are on the clock for round 1, pick 1. Pick **Rowan Finch** for that turn? Coaches see it at once, and linked players may fill later Falcons squares. Undo can remove only the latest pick and linked placements in an allowed stage; completed drafts cannot be undone.
+**Assistant:** Falcons are on the clock for round 1, pick 1. Pick **Rowan Finch** for that turn? Coaches see it at once, and linked players may fill later Falcons squares. Undo can remove only the latest pick and linked placements in an allowed stage; a certified finish can be reopened, paused with the clock stopped, only before rosters are handed off.
 
 **Coach:** Yes.
 

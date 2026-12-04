@@ -4,7 +4,7 @@ Resolve operation IDs to full live names. Read needed schemas before use; curren
 
 ## Inputs and read paths
 
-Supply the live required `catalogVersion` (currently 1), saved UUIDs and only defined containers. Omit unused query/body; never generate existing-record IDs. Only a new League staff invitation needs a key, from `request-key-new`.
+Supply the live required `catalogVersion` (currently 1), saved UUIDs and only defined containers. Omit unused query/body; never generate existing-record IDs. Only new League staff and Division Admin invitations need a key, from `request-key-new`.
 
 | Operation | pathParams | Other inputs / use |
 | --- | --- | --- |
@@ -15,9 +15,9 @@ Supply the live required `catalogVersion` (currently 1), saved UUIDs and only de
 | `division-admin-list` | `{ id: divisionId }` | Containing League Admin only, not appointed Division Admin alone |
 | `my-division-admin-divisions-list` | None | No body/query; caller's own current live appointments, not a management list |
 | `my-identity-read` | None | No body/query; establish caller `userId` for self-leave |
-| `league-staff-invite` | `{ id: leagueId }` | `body: { email, idempotencyKey, makeOwner?, title? }`; `makeOwner` defaults false; Admin, title or both |
+| `league-staff-invite` | `{ id: leagueId }` | `body: { email, confirmationId, idempotencyKey, makeOwner?, title? }`; `makeOwner` defaults false; Admin, title or both |
 | `league-staff-update-title` | `{ id: leagueId, userId }` | `body: { title }`; valid title or null to clear an Admin's label only |
-| `division-admin-invite` | `{ id: divisionId }` | `body: { email }`; no key, no email transport |
+| `division-admin-invite` | `{ id: divisionId }` | `body: { email, confirmationId, idempotencyKey }`; no email transport |
 | `league-staff-remove` | `{ id: leagueId, userId }` | No body/query |
 | `division-admin-remove` | `{ id: divisionId, userId }` | No body/query; self-leave can use own appointment without League reads |
 | `league-staff-invitation-cancel` | `{ id: invitationId }` | No body/query; exact pending offer |

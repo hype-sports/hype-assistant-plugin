@@ -80,25 +80,25 @@ _Call `division-update` once, read the same id and compare the saved setting and
 
 **Commissioner:** Invite Morgan Vale at morgan.vale@example.net as Commissioner, not Admin.
 
-_Use `league-staff` and its exact invitation policy; read `league-staff-list` as the League Admin in this example._
+_Use `league-staff` and its exact invitation policy; read `league-staff-list` as the League Admin in this example and run the [shared invitation check](../../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations)._
 
 **Assistant:** Invite **morgan.vale@example.net** to **Meadowbrook Youth League**? **Admin: no. Commissioner: yes.** This creates a pending offer and attempts email. Morgan must accept separately. A pending offer to the same address would be replaced.
 
 **Commissioner:** Yes, send that invitation.
 
-_Get a fresh key from `request-key-new`, then call `league-staff-invite` once with it as `idempotencyKey`; in this example, receive an invitation id with email not sent._
+_Get a fresh key from `request-key-new`, then call `league-staff-invite` once with `confirmationId` and the key as `idempotencyKey`; in this example, receive an invitation id with email not sent._
 
 **Assistant:** Invitation created; email not sent. Morgan has not joined staff.
 
 **Commissioner:** Invite Avery Reed at avery.reed@example.net as Division Admin for 8U Boys.
 
-_Read the authorized `division-admin-list`; in this example, observe no accepted appointments or pending invitations._
+_Read the authorized `division-admin-list`; in this example, observe no accepted appointments or pending invitations, then run the [shared invitation check](../../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations)._
 
 **Assistant:** Invite **avery.reed@example.net** as **Division Admin of 8U Boys**, not League Admin? **No email is sent.** Avery must accept separately.
 
 **Commissioner:** Yes.
 
-_Call `division-admin-invite` once; treat the returned invitation id as an offer, not an appointment or email receipt._
+_Call `division-admin-invite` once with `confirmationId` and a fresh key from `request-key-new` as `idempotencyKey`; treat the returned invitation id as an offer, not an appointment or email receipt._
 
 ## Register a player; then invite a parent/guardian
 

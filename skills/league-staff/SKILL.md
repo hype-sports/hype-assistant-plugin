@@ -54,13 +54,13 @@ Ask one question at a time; an address/name/list or prior permission is not cons
 
 ### Invite
 
-Obtain the exact address directly from the caller; never infer it, search accounts or reveal whether it has a Hype account. Use the live validation.
+Obtain the exact address directly from the caller; never infer it, search accounts or reveal whether it has a Hype account. Use the live validation and [shared invitation check](../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations) for either invitation.
 
 For `league-staff-invite`, require current League Admin. Ask for **Admin: yes/no** and a separate **title**, such as Commissioner, or no title for an Admin-only offer. Use `makeOwner` for Admin and the live `title` schema for the label (1–30 trimmed characters, subject to its validation). Require Admin or a title, or both. Do not limit invitations to Commissioner or silently add Admin rights. A title does not add Admin rights; do not send Admin or Parent/guardian as a title. Existing members' Admin grants are a different action: do this in the app, never remove/re-invite to change them.
 
-Get a fresh key from `request-key-new` per new League invitation and supply `idempotencyKey`; missing/failed keys stop before sending. Only an explicitly requested unchanged retry after uncertainty, following a fresh complete review of the original exact request and its email effects and a yes in the person's next message, may reuse that action's SAME key. Changed address/roles needs fresh review and a new action, never a key workaround.
+Get a fresh key from `request-key-new` per new League staff or Division Admin invitation and supply `idempotencyKey`; missing/failed keys stop before sending. Only an explicitly requested unchanged retry after uncertainty, following a fresh complete review of the original exact request and its email effects and a yes in the person's next message, may reuse that action's SAME key. Changed address/roles needs fresh review and a new action, never a key workaround.
 
-For `division-admin-invite`, require containing League Admin and the exact selected division; use the supplied email, with no key. Explain before approval:
+For `division-admin-invite`, require containing League Admin and the exact selected division; use the supplied email, with the shared check and key above. Explain before approval:
 
 - An invitation grants no access until the recipient separately accepts.
 - League invitations attempt email; Division Admin invitations send **no email**. The caller must let the recipient know themselves; send no message for them.
@@ -98,7 +98,7 @@ Use the full live name and schema, `catalogVersion`, exact saved IDs and defined
 
 ## 5. Hard stops and recovery
 
-On `WRITE_OUTCOME_UNKNOWN`, timeout, interruption or malformed/lost reply, stop all writes and say the action may have happened. Read only the affected membership or invitation item once through a supported authorized item read. If no such read exists, use Staff or the invitation screen in the app rather than scan wider lists. Never automatically retry, compensate or get a fresh invitation key. Contact-free reads cannot settle an address's historical invite/email outcome. A person-requested unchanged League invite retry needs a fresh complete review of the original exact request and its email effects, then a yes in the person's next message, with the SAME key/inputs; other actions have no replay key.
+On `WRITE_OUTCOME_UNKNOWN`, timeout, interruption or malformed/lost reply, stop all writes and say the action may have happened. Read only the affected membership or invitation item once through a supported authorized item read. If no such read exists, use Staff or the invitation screen in the app rather than scan wider lists. Never automatically retry, compensate or get a fresh invitation key. Contact-free reads cannot settle an address's historical invite/email outcome. A person-requested unchanged League staff or Division Admin invite retry needs a fresh complete review of the original exact request and its email effects, then a yes in the person's next message, with the SAME key, confirmation ID and inputs. If that retry is refused because the confirmation expired, follow the [shared invitation check](../../shared/invitation-safeguards.md#team-club-tournament-division-and-league-staff-invitations): a fresh check and a new yes, keeping the same key and inputs with the new confirmation ID. Other actions have no replay key.
 
 That one affected-item read needs no extra approval and shows current state, not proof of the earlier outcome. Recipients, Division Admins and managers retain only their existing read rights; no wider scan or new access is authorized. Never infer failed acceptance or sending from an absent pending row. Ordinary reads otherwise stay only on request. Any further change needs a fresh complete review, a yes in the person's next message and current authority.
 
