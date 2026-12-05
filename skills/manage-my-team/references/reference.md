@@ -48,6 +48,16 @@ Use `catalogVersion: 1` with these current schemas. Omit absent sections; never 
 
 For a staff invitation, validate the directly supplied address using the live schema (currently trimmed valid email, at most 255 characters). Use the requested supported coaching title; use `head_coach` for Head Coach or `assistant_coach` for Assistant Coach only when confirmed by the live title schema. Treat custom titles as labels, never permissions. Keep `makeOwner: false` for this skill's coach invitations. Never offer an Admin grant as a way around a refusal.
 
+## Season wrap-ups
+
+Follow the [season wrap-up workflow](../SKILL.md#season-wrap-ups) and live contracts. Use `catalogVersion: 1`.
+
+| Catalog operation ID | pathParams | Other inputs | Result / limit |
+| --- | --- | --- | --- |
+| `my-team-season-wrapups-list` | None | `query: {}` or `{ after: nextCursor }`; no body | `{ items, nextCursor }`; caller's pending Team Admin wrap-ups only; may create the caller's own wrap-up-ready notice once per season, never publishes |
+| `team-season-wrapup-read` | `{ id: teamId, seasonId }` from the list | No query/body | `{ wrapup }` with recap, `state` (`pending`, `posted`, `dismissed`) and `viewer.can` (`post`, `dismiss`); null means missing, ineligible or unreadable |
+| `team-season-wrapup-answer` | `{ id: teamId, seasonId }` from the read | `body: { answer: "post" or "not_now" }`; no query/key | `{ state: "posted", postId }` or `{ state: "dismissed", postId: null }`; Not now can return already `posted` |
+
 ## Team event and announcement
 
 Follow the [single-event workflow](../SKILL.md#add-a-team-event-and-tell-the-team) and live contracts. Use `catalogVersion: 1`; never substitute a new operation key after uncertainty. Shared division games remain in season-schedule. Personal `event-hide` and `event-unhide`, with `event-get` first, also belong to [season-schedule's personal remove/put-back workflow](../../season-schedule/SKILL.md#remove-or-put-back-one-event-on-my-schedule), never the team event create or lifecycle tools.

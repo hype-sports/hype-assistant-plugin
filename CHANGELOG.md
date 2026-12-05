@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.131 - 2026-12-04
+
+- Team Admins can see their pending season wrap-ups, review the recap, and choose Post or Not now. If the answer is lost, the assistant checks the same wrap-up instead of answering again.
+
 ## 0.1.130 - 2026-12-04
 
 - Team staff, follower and roster guardian invites, Club and Tournament Admin invites, and Division Admin and League staff email invites now check the exact address and recipient first, then wait for a yes in the next message before sending. Create Division teams with a request key and invite coaches separately from the team.
