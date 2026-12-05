@@ -1,6 +1,6 @@
 ---
 name: my-feed
-description: 'This skill should be used for "show my Feed", "show my team Feed", "read the comments", "comment on this post", "Hype this post", "write an announcement", "check announcement reach", "Undo my announcement", "delete my announcement" or "delete this comment". It owns Feed posts, comments, Hypes and announcements; catch-up owns notifications, notification-settings owns delivery preferences, messaging owns chat reads, text sends and one-photo Team/Staff sends as team staff; other chat photos stay in the app.'
+description: 'This skill should be used for "show my Feed", "show my team Feed", "read the comments", "comment on this post", "Hype this post", "write an announcement", "check announcement reach", "Undo my announcement", "delete my announcement" or "delete this comment". It owns Feed posts, comments, Hypes and announcements; manage-my-team owns team season wrap-ups ("post our season recap"); catch-up owns notifications, notification-settings owns delivery preferences, messaging owns chat reads, text sends and one-photo Team/Staff sends as team staff; other chat photos stay in the app.'
 ---
 
 # My Feed

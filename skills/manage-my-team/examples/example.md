@@ -109,3 +109,17 @@ Discover live tools/schemas and select Cedar Comets' exact team row from `my-hom
 **Assistant:** Your Home list shows you follow Cedar Comets, rather than being team Admin or Staff. Pending Staff invitations, follow requests and coach invitations need that team access, so I won't request those lists or send an invitation. I can show the Roster within your access, and I can ask Hype for the league memberships it lets you see; I can also help with Staff or season information that Hype allows you to see.
 
 Complete the requested independent `team-roster-list` read and show only its returned fields. Do not call `team-invitations-list` (with or without an email), `team-relationship-requests-list` or `team-invitation-create`; `team-memberships-list` may be read and its refusal, if any, reported; do not ask for a coach's address. Offer the same limited choices for a missing or unknown role. Keep the person's own incoming Staff invitation inbox available through SKILL.md section 5 (scenario 4 above). If a later Home read shows Admin or Staff, allow the requested staff workflow to proceed normally, but report any subsequent server refusal if that role has changed again; never retry or work around it.
+
+## 8. Season wrap-up: Post, Not now and a lost reply
+
+**Person:** Show my season wrap-up.
+
+Call `my-team-season-wrapups-list` with `query: {}` (it may create the person's own wrap-up-ready notice; it never posts). One item comes back for Cedar Comets, Fall season. Call `team-season-wrapup-read` with `pathParams: { id: [returned team ID], seasonId: [returned season ID] }` and show the returned recap as it is.
+
+**Assistant:** Here is Cedar Comets' Fall wrap-up. Post publishes this recap in the Team Feed for Staff and parents/guardians. Not now hides the Home prompt for every Team Admin without posting, and cannot undo a Post. Post, or Not now?
+
+**Person:** Post.
+
+Call `team-season-wrapup-answer` once with the same path and `body: { answer: "post" }`, no key. Report `posted` and the returned post as returned. A reply that only quoted the recap, or said "sounds good", is not a choice: ask again.
+
+If the person says Not now instead and the answer returns `posted`, report that it was already posted. If the reply is lost or returns `WRITE_OUTCOME_UNKNOWN`, say it may have happened, stop, and call `team-season-wrapup-read` once for the same team and season. Report only the state it shows; if it is still pending, say the outcome is unknown; if the person wants to answer again, show the recap and effects again and use their next-message Post or Not now. A hedged reply such as "not now, maybe later" or "post them all" is not a choice: ask again, one wrap-up at a time. On `FORBIDDEN` or `TEAM_SEASON_WRAPUP_NOT_READY`, explain (no longer a Team Admin; the season no longer qualifies) and stop.
