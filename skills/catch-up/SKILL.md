@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: 'This skill should be used for "what did I miss", "catch me up", "check my Hype bell" or "mark my notifications read". It summarizes notifications and changes their read status; use my-feed for posts and notification-settings for delivery preferences.'
+description: 'This skill should be used for "what did I miss", "catch me up", "check my Hype bell" or "mark my notifications read". It summarizes notifications and changes their read status; use my-feed for posts, manage-my-team to see or answer a team season wrap-up, and notification-settings for delivery preferences.'
 ---
 
 # Catch up on my notifications
