@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.132 - 2026-12-06
+
+- In a Tournament director Schedule, a game detail and a Team's game requests, a hidden other side now shows only as "Team", with no ID, logo or link, matching the app. The assistant shows it as Team and never guesses who it is; staff can still answer the whole request group.
+
 ## 0.1.131 - 2026-12-04
 
 - Team Admins can see their pending season wrap-ups, review the recap, and choose Post or Not now. If the answer is lost, the assistant checks the same wrap-up instead of answering again.

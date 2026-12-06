@@ -76,7 +76,7 @@ For an authorized Team-side request, use `team-tournament-search`, `team-tournam
 
 **Person:** “Accept Cedar Comets' game requests for Cedar Spring Classic.”
 
-Read `tournament-game-requests-list` as current Comets staff, not merely as Tournament director. Select the exact returned Tournament/Team group and show every displayed detail for both games in this example, including dates/times/time zone, opponents/sides, Place/Field/address, arrival, description and attendance/family choices; preserve nulls. Include any other requested changes in this same review.
+Read `tournament-game-requests-list` as current Comets staff, not merely as Tournament director. Select the exact returned Tournament/Team group and show every displayed detail for both games in this example, including dates/times/time zone, opponents/sides, Place/Field/address, arrival, description and attendance/family choices; preserve nulls. Include any other requested changes in this same review. If an opponent appears only as "Team", show it as Team; do not look it up, guess or ask who it is, and the whole group can still be answered.
 
 For example, show this whole two-game group for Cedar Comets at Cedar Spring Classic:
 
