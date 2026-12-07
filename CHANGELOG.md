@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.133 - 2026-12-07
+
+- Invitation checks are tied to the assistant session that made them. The assistant sends in the same session as the check; in a new session it runs a new check and asks the person for a new yes before sending.
+- Evaluation shares now return the recipient coach's sign-in ID, or nothing if that person's account was erased. The old stored person ID is never returned, and an existing share is still found by its share ID.
+
 ## 0.1.132 - 2026-12-06
 
 - In a Tournament director Schedule, a game detail and a Team's game requests, a hidden other side now shows only as "Team", with no ID, logo or link, matching the app. The assistant shows it as Team and never guesses who it is; staff can still answer the whole request group.
