@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.134 - 2026-12-07
+
+- League and Division Admins can list the games in one League or Division that still need a final score, review them in one table, and save up to 10 scores or confirmations with one yes. Each game saves and counts on its own, and the assistant reports what happened to every row.
+
 ## 0.1.133 - 2026-12-07
 
 - Invitation checks are tied to the assistant session that made them. The assistant sends in the same session as the check; in a new session it runs a new check and asks the person for a new yes before sending.
