@@ -77,7 +77,7 @@ For a newer server catalog OR higher minimum, also say: “This plugin is also o
 - `/hype:review-evaluations`: results/rankings/attendance/exports.
 - `/hype:run-a-draft`: setup/picks, read-only finished-draft teams, visible Overview and Overview-page access checks.
 - `/hype:run-evaluations`: evaluation changes, private player matching and draft source, player search, and evaluation parent/guardian invitations.
-- `/hype:season-schedule`: games/season plans with the person's choice whether to notify families, listing, answering and withdrawing shared-game cancellation requests, removing one cancelled event from only your schedule or putting an event back on your schedule, final scores and division results, live-score reads/taps, scoring handover and overlay-link revocation.
+- `/hype:season-schedule`: games/season plans with the person's choice whether to notify families, listing, answering and withdrawing shared-game cancellation requests, removing one cancelled event from only your schedule or putting an event back on your schedule, final scores (including listing games that need one and saving up to 10 at once), division results, live-score reads/taps, scoring handover and overlay-link revocation.
 
 ## Your output
 
