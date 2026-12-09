@@ -76,13 +76,15 @@ This is approval to cancel that exact just-saved announcement. Call `feed-announ
 
 **Pass boundary:** immediate cancellation on the person's exact Undo, no extra yes turn, replacement send, automatic post deletion substitute or new Undo window. No cancellation without the person's request; a requested successful-cancel replay after the deadline requires a fresh complete review and next-message yes, with unchanged original inputs; the immediate first Undo still needs no extra yes.
 
-## 7. Missing tools, Feed off and failed-send history
+## 7. Announcements that did not go out, and missing tools
 
 **Person:** Show announcements that did not go out and acknowledge them.
 
-Explain that for failed-send notices, do this in the app. Do not invent a tool, poll intent IDs, construct an API call or label all pending requests failed. For a missing Feed/comment/Hype tool or actual Feed-off refusal, stop that part plainly; allowed independent requested reads may continue. Never enable Feed, switch accounts or test permission by writing.
+Read the first page with `feed-author-notices-read` and an empty query. Explain each notice's reason in plain words; an empty page means no notices right now, not that everything went out. Do not label pending requests failed or guess from intent IDs. For Got it, put the exact notices in the shared review, with each one's permanent loss of access to its retained text under **Before you say yes**, and say it sends nothing. Only after one yes in their next message, call `feed-author-notice-acknowledge` once per listed notice. Confirm each only from a returned `acknowledgedAt`. For Send again, follow the Send again rules instead: read the send by `opId` first, show everything the replacement will post (text, posting group, target groups, roles and comments setting), put the original's permanent closing under **Before you say yes**, warn about its own new Undo window, and wait for the yes.
 
-**Pass boundary:** no made-up failed-send list, status lookup or acknowledgement. Missing/refused reads are not empty successful lists.
+For a missing Feed or notice tool, or an actual Feed-off refusal, stop that part plainly; allowed independent requested reads may continue. Never enable Feed, switch accounts or test permission by writing.
+
+**Pass boundary:** no made-up notice, status or acknowledgement; no Got it or Send again without the review and next-message yes; a refused Send again never becomes a new announcement unless the person separately asks. Missing/refused reads are not empty successful lists.
 
 ## 8. Notifications stay with their existing skills
 
