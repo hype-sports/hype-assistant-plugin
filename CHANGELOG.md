@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.135 - 2026-12-09
+
+- Authors can ask the assistant which of their own announcements did not go out, look up one of their sends, clear a notice with Got it, or send one again after a review and yes. A refusal of Send again is never treated as permission to write a new announcement.
+
 ## 0.1.134 - 2026-12-07
 
 - League and Division Admins can list the games in one League or Division that still need a final score, review them in one table, and save up to 10 scores or confirmations with one yes. Each game saves and counts on its own, and the assistant reports what happened to every row.
