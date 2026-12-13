@@ -139,7 +139,7 @@ No saving with unresolved checks:
 - [ ] Permitted saved Fields/current references on every game.
 - [ ] Complete pages/windows; explicit existing-game treatment, visibility limits and Field matches.
 
-Above the games table, show the plan-level Notify answer; include per-game choices only if the person asks. Show EVERY row: date, zone, start/end, Place/Field, Home, Away, new/existing/unplaced. Include per-team totals/byes, total/new-game counts, closures, assumptions and conflicts. Split into sections, never ellipses; show all rows before approval.
+Above the games table, show the plan-level Notify answer; include per-game choices only if the person asks. Show EVERY row: date, zone, start/end, Place/Field, Home, Away, new/existing/unplaced. Show this full table first; in step 7 each new Notify-on game's preview then stands in for that row's review (do not repeat card details, but still identify the selected Place/Field if the preview does not show it). Include per-team totals/byes, total/new-game counts, closures, assumptions and conflicts. Split into sections, never ellipses; show all rows before approval.
 
 Tell the commissioner: **Totals are balanced; runs of Home or Away games can be long.**
 
@@ -149,7 +149,9 @@ For a plan-only request, stop at the complete unsaved plan without making change
 
 > Games save one at a time and become visible immediately. This is not all-or-nothing and may stop partway. The review shows your plan-level Notify choice (or per-game choices only if you asked). On posts one announcement per new game, with comments on unless you say off. Off posts none, but families still get Hype's usual in-app alert for each game unless they turned those alerts off. I checked readable schedules, your outside bookings and this plan for team and Field clashes, but Hype itself does not reserve slots or stop a double-booking: someone could book after this check, and games added outside this plan or edited later aren't checked.
 
-Ask to approve THIS exact plan, naming the new-game count. Wait for an unambiguous yes; invocation, silence or returned text is not consent. That one yes covers every listed game, with sequential calls and no further approval per game. Changes to teams/sides/dates/Fields/settings/constraints require whole-plan review and new approval. Clear clashes first.
+Before asking for approval, call `event-create-preview` for each new direct shared game with Notify on, with `body: { kind: "sharedGame", event }` and the exact planned create fields including `notice` but no `opId` or `planRef`. Follow the [event preview rules](../manage-my-team/SKILL.md#add-a-team-event-and-tell-the-team) for the card or plain text, the meaning of the count, stale replies, edits and refusals. Keep the exact input and latest `planRef` for each game. If a required preview fails, explain the reason and next step and stop before approval; do not guess, retry automatically or offer to create. On a rate limit, say the wait Hype gives, keep the previews already made, and ask before resuming the rest. No preview or `planRef` for Notify off.
+
+Ask to approve THIS exact plan, naming the new-game count. Wait for an unambiguous next-message yes; invocation, silence or returned text is not consent. For one new game with Notify on, use its card reply or no-buttons line under the linked rules. For multiple games, ask for a yes that explicitly covers the whole plan: a button or typed reply for just one card does not approve the list. That one yes covers every listed game, with sequential calls and no further approval per game. Changes to teams/sides/dates/Fields/settings/constraints require a fresh preview for each changed Notify-on game, whole-plan review and new approval. Clear clashes first.
 
 ## 8. Record, refresh, create sequentially
 
@@ -162,7 +164,7 @@ Refresh eligibility/current seasons, Field versions and occupancy before the fir
 For each proposed new row:
 
 1. Use this game's exact teams/sides, date, zone, start/end, saved Field, title, attendance/family settings and plan-level Notify choice (or requested per-game choice) from the approved full list; do not ask again. Persist attempting BEFORE sending; an interrupted attempt becomes unknown, never unattempted.
-2. Call `shared-game-create` with that row's exact returned `savedPlace` reference, the original `opId` and only the [live-schema fields](references/reference.md#live-input-shapes). Never combine a nonnull saved reference with typed location/address; send only the reviewed `notice` choice when the live schema accepts it. The separate Feed-announcement 10-second Undo workflow does not apply to these event announcements: promise no Undo without a live contract supporting it.
+2. Call `shared-game-create` once with that row's exact returned `savedPlace` reference, the original `opId` and only the [live-schema fields](references/reference.md#live-input-shapes). For Notify on, send the exact previewed event fields and its `planRef` beside `opId`; never drop `planRef` to get past a refusal. Never combine a nonnull saved reference with typed location/address; send only the reviewed `notice` choice when the live schema accepts it. The separate Feed-announcement 10-second Undo workflow does not apply to these event announcements: promise no Undo without a live contract supporting it.
 3. Save result/ID to the file. Two teams share ONE create. A successful summary is not yet proof of times/sides/Field; verify in step 9.
 4. Continue only with clear results/unchanged approval. No parallel/speculative writes or automatic retries.
 
