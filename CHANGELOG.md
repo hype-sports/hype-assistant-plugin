@@ -4,7 +4,7 @@ All notable changes to this plugin are documented here, following [Keep a Change
 
 ## 0.1.137 - 2026-12-13
 
-- Season scheduling: League staff and Division Admins now get a division's official standings through `division-standings-get` even when they don't have a player in that division (GitHub #146). Family visibility is unchanged; anyone else still gets NOT_FOUND.
+- Season scheduling: League staff and Division Admins who have accepted their role can now get a division's official standings through `division-standings-get` even when they don't have a player in that division. What families and coaches can see is unchanged, and anyone else still gets a not-found answer.
 
 ## 0.1.136 - 2026-12-13
 
