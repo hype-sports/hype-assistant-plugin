@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.137 - 2026-12-13
+
+- Season scheduling: League staff and Division Admins now get a division's official standings through `division-standings-get` even when they don't have a player in that division (GitHub #146). Family visibility is unchanged; anyone else still gets NOT_FOUND.
+
 ## 0.1.136 - 2026-12-13
 
 - Manage my team: with Notify on, preview the event card with the exact number of people who would be told before one yes. If the card does not render, show the same information in words. Notify off keeps the plain review. Season scheduling previews direct shared games with Notify on before the one approval for the plan.

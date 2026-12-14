@@ -71,6 +71,8 @@ For a new final-score action get one `opId` from `request-key-new` and retain th
 
 Report the returned state honestly: unconfirmed or disputed is not counted, and scrimmages never count toward standings. Use `division-game-results` for one requested page of counted played or forfeit results; preserve null identifiers/dates and pass `nextCursor` unchanged as `query.cursor` only when another page is requested.
 
+For a division's official standings, use `division-standings-get` with `catalogVersion: 1` and `pathParams: { id: divisionId }`. League staff and accepted Division Admins see the full table, even without a player in that division. Everyone else with family access to the division, including its coaches, sees the rows they can view. Missing or inaccessible divisions return NOT_FOUND. Report the returned order and ranking rules; never rebuild standings from raw scores or `division-game-results`.
+
 ## Bulk final scores
 
 For a current League or Division Admin who asks to see games that need a score or to enter several at once. Require `event-score-pending-list` and `event-score-bulk-apply` in the live list; if either is missing, say bulk entry isn't available here, and do not offer the single-game steps unless the person asks. The list covers scheduled, unarchived Division games only: Tournament pool games, games on a team's own calendar (including games a team added against a team not on Hype), and cancelled or archived games never appear, and a Division Admin can list only their Division, not the whole League. Ask for the dates and time zone if the person has not given them; never invent a window or offset.
