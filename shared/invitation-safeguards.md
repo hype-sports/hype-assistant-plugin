@@ -8,7 +8,7 @@ For invitation lists, including saved-import recipients, follow [Invitation jobs
 
 ## Player and family invitations
 
-Before sending any of the six invitations below, check the exact people, addresses and scope. Show the user what will be sent and wait for one explicit yes. The check does not send, reserve delivery, or tell you whether anyone has an account. It is not the user's yes.
+Before sending any of the five invitations below, check the exact people, addresses and scope. Show the user what will be sent and wait for one explicit yes. The check does not send, reserve delivery, or tell you whether anyone has an account. It is not the user's yes.
 
 After the yes, send exactly what was checked, with the returned `confirmationId`. The receipt expires after five minutes and can be used to start that send once. Send in the same assistant session as the check; in a new session, run a new check and get a new yes from the person before sending, except a supported retry of a lost answer, which follows the retry rule below. If any address, player, group, slot, row order or other input changes, check again and ask again. If the first send, with no earlier attempt whose answer was lost, is refused because a confirmation is needed (usually the check expired or was made in another session, for example because the person took longer than five minutes to read a long list), nothing was sent: check again with the same inputs before saying anything else, then say plainly that nothing was sent yet. If the new check returns the same people and addresses, show that list again, say it is unchanged, and ask for one more yes. If anything changed, show exactly what changed and review the full list again. Send with the new check's `confirmationId` and the same operation key; never treat the earlier yes as covering the new check. This does not apply after a send whose answer was lost: that outcome stays unknown and follows the retry rule below. Never guess an address or look up an account to fill one in.
 
@@ -18,12 +18,11 @@ After the yes, send exactly what was checked, with the returned `confirmationId`
 | One League parent or guardian invitation to an address from an import | `league-import-guardian-invitation-create-check` | `league-import-guardian-invitation-create` |
 | A player-profile owner invitation                                     | `owner-invitation-create-check`                  | `owner-invitation-create`                  |
 | A player-profile Friend invitation                                    | `player-friend-invitation-create-check`          | `player-friend-invitation-create`          |
-| League parent or guardian invitations in parts of up to 25            | `league-guardian-invitations-batch-send-check`   | `league-guardian-invitations-batch-send`   |
 | One League invitation job for a complete selection                    | `league-guardian-invitations-start-check`        | `league-guardian-invitations-start`        |
 
-The skills choose the path. Invitation lists and saved-import recipients always use one whole-list job (the last row), whatever their count; the skills here do not use the import-address or 25-part batch rows. Those rows are listed so a check is never skipped if one of those tools is ever called.
+The skills choose the path. Invitation lists and saved-import recipients always use one whole-list job (the last row), whatever their count; the skills here do not use the import-address row. It is listed so a check is never skipped if that tool is ever called.
 
-For a batch, check each exact ordered part before asking for one yes for the full list. Send each part using its own confirmation. For a job, check the full ordered selection once and start one job with that confirmation; do not split it into parts. The advisory whole-list preview never replaces these checks.
+For a job, check the full ordered selection once and start one job with that confirmation; do not split it into parts.
 
 If an answer is lost, say the outcome is unknown. Do not retry on your own or start another send. For a deliberate, supported retry after the user asks, use the same operation key and unchanged inputs to recover the earlier outcome. Send the same `confirmationId` with it; if the retry is refused because a confirmation is needed (it expired or was made in another session), check again and ask again. Never describe a check, a saved invitation or a queued job as proof of delivery.
 

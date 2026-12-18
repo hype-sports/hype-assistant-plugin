@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.138 - 2026-12-18
+
+- Invitations: the shared check-first table no longer lists the old 25-at-a-time league parent/guardian invitation tools. Whole lists already go through one background invitation job (since 0.1.92), and no skill used those tools.
+
 ## 0.1.137 - 2026-12-13
 
 - Season scheduling: League staff and Division Admins who have accepted their role can now get a division's official standings through `division-standings-get` even when they don't have a player in that division. What families and coaches can see is unchanged, and anyone else still gets a not-found answer.
