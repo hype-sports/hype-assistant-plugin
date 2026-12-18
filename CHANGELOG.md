@@ -4,7 +4,7 @@ All notable changes to this plugin are documented here, following [Keep a Change
 
 ## 0.1.138 - 2026-12-18
 
-- Invitations: the shared check-first table no longer lists the old 25-at-a-time league parent/guardian invitation tools. Whole lists already go through one background invitation job (since 0.1.92); Hype is retiring the old batch tools (HYPE-7470).
+- Invitations: the shared check-first table no longer lists the old 25-at-a-time league parent/guardian invitation tools. Whole lists already go through one background invitation job (since 0.1.92), and no skill used those tools.
 
 ## 0.1.137 - 2026-12-13
 
