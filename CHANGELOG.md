@@ -10,7 +10,7 @@ All notable changes to this plugin are documented here, following [Keep a Change
 - Final scores and standings: the review says a score can alert coaches, families and followers. A family's view of standings is partial, so no positions or playoff chances are worked out from it.
 - Bulk final scores: games on a team's own calendar can show in the list; only rows Hype marks for bulk entry are saved together.
 - Manage my team: weekly or every-other-week practice series can now be created, at most 60. Uniform reminders are covered, the missing-teams list is described as teams that never got the request, and roster roll-over is only for starting a new season.
-- Messaging, Feed and event notices: no contact details, and no child's private details, documents, payments or ratings, in anything a group sees, including Notify messages, cancellation notes, event notes, Tournament game titles and descriptions, and uniform request titles and labels.
+- Messaging, Feed and event notices: nobody's contact details, sizes, ratings or absence reasons, and no child's private details, documents or payments, in anything a group sees, including event and game titles, Notify messages, cancellation notes, event notes, Tournament game titles and descriptions, and uniform request titles and labels.
 - Feed: the announcement steps say send.
 - My account: cancelling a pending account deletion and signing out all other devices are done in the Hype app.
 
