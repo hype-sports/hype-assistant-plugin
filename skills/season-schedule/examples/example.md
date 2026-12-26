@@ -1,6 +1,6 @@
 # Season-scheduling examples
 
-Apply the [season-schedule workflow](../SKILL.md); check actual rows before approval. Treat names as neither saved references nor permission to create anything. For requested saving, require the live league directory, shared-game saved-Field create and verification tools, current access and exact returned references. Keep plan-only requests unsaved; these calculations do not prove live saving. Show every proposed game or requested correction in one complete review, wait for one next-message yes, then call each game tool sequentially.
+Apply the [season-schedule workflow](../SKILL.md); check actual rows before approval. Treat names as neither saved references nor permission to create anything. For requested saving, require the live shared-game create and verification tools, current access, and either exact returned saved references or the person's own typed place. Keep plan-only requests unsaved; these calculations do not prove live saving. Show every proposed game or requested correction in one complete review, wait for one next-message yes, then call each game tool sequentially.
 
 ## Twelve teams, once each
 
@@ -32,6 +32,10 @@ One meeting means **21 games**, **7 rounds**, **6 games and one bye per team**, 
 ## A saved Field is a reference, not a name
 
 Read `league-places-list` for the division's own league, paging with `after`. Given returned Place P and its nested Field F, put `savedPlace: { placeId: P.id, placeVersionId: P.versionId, fieldId: F.id, fieldVersionId: F.versionId }` in the approved row's create body; never invent IDs or send typed location/address alongside it. After a confirmed create, read both schedules and that exact event's `saved-place-event-read`. Matching names or `linked: true` alone do not verify the saved selection; if source references/owner are withheld, keep it unverified.
+
+## The school moved its Saturday, and the league has no saved Fields
+
+`league-places-list` comes back empty, so the games carry typed places. The commissioner says the six April 10 games move to April 11 at “Lakeside School, Field 2”, 12 Oak Road. Read each team's games for their IDs and revisions, check the new slots, ask the Notify question, and show all six before and after in one table, under the line saying how many games, teams and alerts. After one yes, call `shared-game-update` six times, one at a time, each with its own key, `date`, `location` and `address`. If the fourth is refused, stop: three changed, one refused, two not changed yet.
 
 ## A stopped save
 
