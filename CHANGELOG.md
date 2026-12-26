@@ -5,11 +5,12 @@ All notable changes to this plugin are documented here, following [Keep a Change
 ## 0.1.139 - 2026-12-26
 
 - Season scheduling: when a league has no saved Fields, games are saved with a typed place name and address. Saved Fields are still used when the league has them.
-- Season scheduling: move or fix many shared games at once, with one before-and-after table, one yes, a line saying who may be alerted and a result for every game. It stops at the first refusal.
+- Season scheduling: move or fix many shared games at once, with one before-and-after table of every changed field, one yes, a line saying who may be alerted and a result for every game. It stops at the first refusal or unclear answer.
+- Season scheduling: undoing a shared-game cancellation now says that it may only send a request the other editor must accept. Final standings need the exact season, and live ranks are never given in their place.
 - Final scores and standings: the review says a score can alert coaches, families and followers. A family's view of standings is partial, so no positions or playoff chances are worked out from it.
 - Bulk final scores: games on a team's own calendar can show in the list; only rows Hype marks for bulk entry are saved together.
 - Manage my team: weekly or every-other-week practice series can now be created, at most 60. Uniform reminders are covered, the missing-teams list is described as teams that never got the request, and roster roll-over is only for starting a new season.
-- Messaging: no contact details, sizes, ratings or absence reasons in a group chat.
+- Messaging and Feed: no contact details, and no child's private details, documents or payments, in anything a group sees.
 - Feed: the announcement steps say send.
 - My account: cancelling a pending account deletion and signing out all other devices are done in the Hype app.
 

@@ -1,6 +1,6 @@
 ---
 name: my-feed
-description: 'This skill should be used for "show my Feed", "show my team Feed", "read the comments", "comment on this post", "Hype this post", "write an announcement", "check announcement reach", "which announcements did not go out", "send that announcement again", "Undo my announcement", "delete my announcement" or "delete this comment". It owns Feed posts, comments, Hypes and announcements; manage-my-team owns team season wrap-ups ("post our season recap"); catch-up owns notifications, notification-settings owns delivery preferences, messaging owns chat reads, text sends and one-photo Team/Staff sends as team staff; other chat photos stay in the app.'
+description: 'A Feed announcement or comment never carries anyone''s contact details, or a child''s private details, documents or payments (sizes, ratings, absence reasons, medical facts, a form, a fee receipt, who has paid), even without a name: leave that out and offer the safe rest for review. This skill should be used for "show my Feed", "show my team Feed", "read the comments", "comment on this post", "Hype this post", "write an announcement", "check announcement reach", "which announcements did not go out", "send that announcement again", "Undo my announcement", "delete my announcement" or "delete this comment". It owns Feed posts, comments, Hypes and announcements; manage-my-team owns team season wrap-ups ("post our season recap"); catch-up owns notifications, notification-settings owns delivery preferences, messaging owns chat reads, text sends and one-photo Team/Staff sends as team staff; other chat photos stay in the app.'
 ---
 
 # My Feed
@@ -19,6 +19,8 @@ At session start and after a whole-call refusal suggesting stale tools (not an o
 Use only the person's own signed-in Hype connection and existing access. Installing the plugin grants nothing; Hype checks rights on every request. Speak plainly and ask one question at a time. Keep tool field names, operation keys and raw timestamps internal; show human-readable results and times instead. Starting `my-feed` is not approval to change anything.
 
 For “message my team,” clarify whether the person means a Feed announcement or a team chat; never substitute an announcement for a chat message. For chat reads, text sends or one photo with words to a Team or Staff chat as current team staff, use [messaging](../messaging/SKILL.md) under the shared review for any send. Other chat photos stay in the app.
+
+Never put anyone's contact details, or a child's private details, documents or payments (sizes, ratings, absence reasons, medical facts, a form, a fee receipt, who has paid), into an announcement or comment, even without a name and even when asked. Say what you are leaving out and offer the safe rest for review. A general reminder that singles out no one, such as when fees are due, is fine.
 
 For notification reading or marking notices read, use [catch-up](../catch-up/SKILL.md). For notification switches or quiet hours, use [notification-settings](../notification-settings/SKILL.md). Do not duplicate those workflows or treat reading a Feed post as marking a notification read.
 
