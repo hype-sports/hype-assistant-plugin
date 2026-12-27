@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.140 - 2026-12-27
+
+- League and Division Admins can review and save final scores from a screenshot or scorebook photo. Cancelled games are checked against the schedule and left alone; only matched scores are sent, never the photo or private details.
+- Draft-day guidance connects tryout attendance and scores to draft preparation and makes clear that gap checks cover only the sheets you can see.
+- A game edit that asks the other team for approval is reported as a request, not a move.
+
 ## 0.1.139 - 2026-12-26
 
 - Season scheduling: when a league has no saved Fields, games are saved with a typed place name and address. Saved Fields are still used when the league has them.

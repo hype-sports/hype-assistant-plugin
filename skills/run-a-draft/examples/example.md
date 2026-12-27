@@ -43,7 +43,7 @@ _Read the known draft's room and the explicitly selected accessible Falcons queu
 1. Rowan Finch
 2. Avery Vale
 
-The other entries will leave this list. This does not pick anyone or change auto-pick. Save it?
+The other entries will leave this list. This won't change the auto-pick switch. If auto-pick is already on and Falcons are on the clock with time left, saving this order can immediately pick the first eligible player. Save it?
 
 **Coach:** Yes.
 
