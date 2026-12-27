@@ -14,8 +14,8 @@ Check the live tool list before use.
 | `demo-logo-upload` | Upload Hype's approved drawn profile picture before setting it as your photo (workflow 2b) |
 | `open-password-settings` | Separately registered read-only screen hand-off, not a password-change operation |
 | `my-deletion-request` | Start an email-confirmed request, not erasure or confirmation |
-| `my-deletion-status-read`, `my-deletion-cancel` | Read status or cancel the pending request |
-| `my-sessions-list`, `my-session-revoke`, `my-other-sessions-revoke` | List own devices, sign out one other session or all other sessions |
+| `my-deletion-status-read` | Read status. Cancelling a pending request is app-only |
+| `my-sessions-list`, `my-session-revoke` | List own devices or sign out one other session. Signing out all other devices is app-only |
 | `my-assistant-connections-list`, `my-assistant-disconnect` | List own connected assistants, or disconnect exactly one of them (including this assistant). A read-only connection has no disconnect tool |
 | `my-login-history-list`, `my-assistant-activity-list` | Read own recorded login events or assistant activity |
 | `my-blocked-people-list`, `my-person-blocks-list` | Read own blocked people's current names/IDs or blocked account IDs and Block times |
@@ -39,10 +39,8 @@ Route-backed tools use the strict envelope: `catalogVersion: 1` (`my-identity-re
 | `open-password-settings` | Read-only screen hand-off; never changes a password | Strict empty object, no `catalogVersion`; registered separately, not a catalog operation |
 | `my-deletion-request` | Start own pending request and send confirmation email; not confirmation/erasure | `body.confirmation: "delete"` only after explicit approval in the person's next message |
 | `my-deletion-status-read` | Read own status/timestamps/advisory waiting list | No parameters beyond the envelope above |
-| `my-deletion-cancel` | Cancel whatever own request is pending at execution | No parameters beyond the envelope above, no body or confirmation word |
 | `my-sessions-list` | Read own device sessions | No parameters beyond the envelope above |
 | `my-session-revoke` | Sign out one exact other own session | `pathParams.id`, a UUID returned by the own-session list |
-| `my-other-sessions-revoke` | Sign out all own sessions except the assistant's | `query.scope: "others"` |
 | `my-login-history-list` | Read up to 50 own login events | No parameters beyond the envelope above |
 | `my-assistant-activity-list` | Read own assistant activity from the last 90 days | `query: {}` for the first page; optional `query.limit` from 1–100. Further pages use both exact `beforeAt` and `beforeId` from returned `nextCursor` |
 | `my-assistant-connections-list` | Read own connected assistants: `clientId`, `clientName`, `mode`, connection and last-used times; `clientName` may be null | Only the envelope plus an empty `query: {}` |
@@ -60,7 +58,7 @@ Route-backed tools use the strict envelope: `catalogVersion: 1` (`my-identity-re
 
 - Account tools remain subject to the live connection's admission and access checks.
 - The password hand-off returns the app's own Settings link alongside permitted route tools. Only the person opens it.
-- Device-bound account cleanup and password submission are app-only, not missing assistant tools to invent or direct routes to call. Passwords never enter the assistant. Own-account deletion confirmation likewise stays with the person's separate email-linked confirmation button; this skill never handles its link/token or executes erasure.
+- Cancelling a pending deletion, signing out all other devices, device-bound account cleanup and password submission are app-only, not missing assistant tools to invent or direct routes to call. Passwords never enter the assistant. Own-account deletion confirmation likewise stays with the person's separate email-linked confirmation button; this skill never handles its link/token or executes erasure.
 - Own-account deletion is caller-only. Starting a request requires leaving or handing over every Team staff, League staff, Division Admin, Club Admin and Tournament Admin role. The assistant's held-role refusal `ACCOUNT_HAS_ROLES` carries the complete list in `details.blockers`; it is missing only when the server could not read it. Explain before an app handoff: its **Delete account** action is a real request; if roles remain, the attempt is refused and lists every role, but if none remain it starts the request and sends the confirmation email. Never reconstruct the list. The status tool's advisory `waitingFor` list covers Team, League, Club and Tournament ownership only, not all held-role blockers. Missing or unreadable is unknown; empty is not erasure clearance.
 - Managed-player erasure is separate from own-account deletion. Only a current managing parent/guardian may use it; viewer, follower, friend, coach or staff access alone is not enough. Unscheduled requests remain tied to the original requester, their same open management stint and unchanged captured links. Confirmation requires that original requester/stint. Scheduled requests can be read or, before due and subject to server checks, canceled by another current manager. `canCancel` is display information, not approval or authority.
 - Continue only already-reviewed independent changes after clear success or a confirmed refusal. On uncertainty, say the write may have happened, stop writes and inspect only the affected item once through a supported authorized read; if unavailable, keep it unknown rather than scan wider lists. No automatic retry. Player-erasure writes remain in the app.
