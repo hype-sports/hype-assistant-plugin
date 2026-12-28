@@ -35,7 +35,7 @@ Read `league-places-list` for the division's own league, paging with `after`. Gi
 
 ## The school moved its Saturday, and the league has no saved Fields
 
-`league-places-list` comes back empty, so the games carry typed places. The commissioner says the six April 10 games move to April 11 at “Lakeside School, Field 2”, 12 Oak Road. Read each team's games for their IDs and revisions, check the new slots, ask the Notify question, and show all six before and after in one table, under the line giving the number of games and teams and saying you couldn't check how many families may be alerted. After one yes, call `shared-game-update` six times, one at a time, each with its own key, `date`, `location` and `address`. If the fourth is refused, stop: three changed, one refused, two not attempted.
+`league-places-list` comes back empty, so the games carry typed places. The commissioner says the six April 10 games move to April 11 at “Lakeside School, Field 2”, 12 Oak Road. Read each team's games for their IDs and revisions, check the new slots, ask the Notify question, and show all six before and after in one table, under the line giving the number of games and teams and saying you couldn't check how many families may be alerted. After one yes, call `shared-game-update` six times, one at a time, each with its own key, `date`, `location` and `address`. Check waiting requests before the review and again after the yes, before sending edits. If the second asks the other team and the fourth is refused, stop: two changed, one approval requested, one refused, two not attempted. Don't tell families the second game moved.
 
 ## A stopped save
 
@@ -43,7 +43,7 @@ For a stopped 66-new-game run with **23 confirmed, one unknown and 42 not attemp
 
 ## One correction, one new yes
 
-The commissioner asks to move Aster versus Birch to 10:15–11:15 on the same date. Read the exact shared game ID/revision through either admitted team's `team-events-list`, check relevant occupancy, then show the old and proposed time, zone, teams and effects on both schedules. Wait for an explicit yes before calling `shared-game-update` once with that revision and a tool-generated operation UUID. Read back both schedules; do not claim changed times solely from the write receipt.
+The commissioner asks to move Aster versus Birch to 10:15–11:15 on the same date. Read the exact shared game ID/revision through either admitted team's `team-events-list`, check relevant occupancy and waiting requests, then show the old and proposed time, zone, teams and effects on both schedules. Explain that it may be an approval request. Wait for an explicit yes, recheck waiting requests and, if unchanged, call `shared-game-update` once with that revision and a tool-generated operation UUID. If the reply is a request, say “I asked the other team to approve the change.” Otherwise read back both schedules; do not claim changed times solely from the write receipt.
 
 For a later cancellation, read the current revision again, explain that the event and answers remain and a direct cancellation makes its note visible to event readers, include that newly requested cancellation in a fresh complete review and wait for a yes in the person's next message before `shared-game-cancel-v2`. Explain beforehand that it may become a request the other team must accept. If it returns status `scheduled` with `changeRequested: true`, say "Cancellation requested." and read back that the game is still scheduled on both schedules; if it returns `cancelled`, say "Event cancelled." and read back the cancelled status on both schedules. Do not delete or recreate the game; send only the person's reviewed Notify choice.
 
@@ -56,6 +56,10 @@ If the cancellation reply is lost, list requests for that exact game by `eventId
 A parent asks, “Remove Saturday's cancelled Aster game from my schedule.” Resolve the exact event, read `event-get`, and review: “Remove Saturday's Aster game from only your schedule. It stays cancelled; nothing changes for anyone else, and no notice is sent.” Wait for the next-message yes before `event-hide` with a fresh tool key and the observed revision. If an editor is refused, explain the route's message and hint without its code; never substitute archive or delete.
 
 For “put it back on my schedule”, read the same exact event first and review: “Put Saturday's Aster game back on your schedule.” Use `event-unhide`, still sending the observed revision. It does not undo cancellation or unarchive the event. An old hide repeat after this unhide returns its original `{ id, hidden: true }` receipt, not proof the event is hidden now; never silently repeat it to hide again. After a lost or unclear answer, stop and keep the outcome unknown. `event-get` always returns `card.hidden: false`; it cannot verify either action. Tell the person they can check their schedule in the app; no automatic recovery read, retry or replacement key.
+
+## Two final scores and one cancelled game from a photo
+
+The Division Admin chooses a photo showing Aster–Birch 12–9, Cedar–Elm 6–6 and Fir–Oak 5–3. The first two match started, scheduled games marked for bulk entry. The pending list does not show Fir–Oak, but its event card says cancelled. Leave it out and explain why without forwarding the photo. Check the home/away sides, show only the two ready rows and the score notices, and wait for one yes. If Hype returns one saved result and one unknown, report the saved totals, say the other may have saved, and stop without a fresh read or retry.
 
 ## Missing information stays visible
 
