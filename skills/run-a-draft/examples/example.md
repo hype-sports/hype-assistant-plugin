@@ -57,13 +57,13 @@ _Read room and pool; in this illustration Falcons have round 1, pick 1, Rowan is
 
 **Coach:** Yes.
 
-_Get a new key; send `draft-pick` once with the current turn, revision and returned player reference. A commissioner explicitly picking for the current team would use `draft-named-pick` instead; never substitute it after a coach's refusal._
+_Get a new key; send `draft-pick` once with the current turn, revision and returned player reference. League staff for this draft or its Division Admins explicitly picking for the current team would use `draft-named-pick` instead; never substitute it after a coach's refusal._
 
 ## Multiple Hat draws, not an invented timer
 
 **Commissioner:** Start the Hat run and draw the next two marked groups, one after another.
 
-Read room and `draft-hat-run-get`; confirm commissioner access, Hat stage and enough remaining groups where the returned state establishes it. Review Start and the next two group draws together. Explain random group selection, linked placements, roster limits, immediate visibility and Undo limits; do not claim to know hidden players or order. State that assistant calls do not drive an automatic timed presentation; continuous paced presentation stays in the app.
+Read room and `draft-hat-run-get`; confirm league staff or Division Admin access for this draft, Hat stage and enough remaining groups where the returned state establishes it. Review Start and the next two group draws together. Explain random group selection, linked placements, roster limits, immediate visibility and Undo limits; do not claim to know hidden players or order. State that assistant calls do not drive an automatic timed presentation; continuous paced presentation stays in the app.
 
 **Commissioner:** Yes.
 
