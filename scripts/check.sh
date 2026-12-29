@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 python3 -I - "$@" <<'PY'
 import argparse
 import json
+import os
 import re
 import runpy
 import subprocess
@@ -14,7 +15,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 errors = []
-files = [p for p in Path('.').rglob('*') if p.is_file() and '.git' not in p.parts]
+public_paths = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'])
+files = [p for p in map(Path, os.fsdecode(public_paths).rstrip('\0').split('\0')) if p.is_file()]
 private_reference = re.compile(r'(?i:\bHYPE-[0-9]+\b|\bdecisions?\s+#?[0-9]+\b)')
 text_count = 0
 for path in sorted(files):

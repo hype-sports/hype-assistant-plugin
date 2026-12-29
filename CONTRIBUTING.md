@@ -16,6 +16,14 @@
 - Keep internal tracker references out of all public files and commit messages; `check.sh` rejects them and reports only the file and line, or the commit.
 - Get one independent review before merge.
 
+## Build the OpenAI package
+
+From the repository root, run `python3 -I scripts/openai-package.py`, then `python3 -I scripts/openai-package.py --check`. No installation, network calls or sign-in are needed. The first command produces the ignored `openai/` folder and `openai.zip`; the second checks the directory and ZIP. If a source file was removed and the old output has extra files, move that generated output directory aside and run the build again.
+
+Edit the original workflows in `skills/`, `shared/` and `agents/hype.md`. The generator carries the original version, logo and policy links into the portable OpenAI format, plus the references each skill needs. Keep OpenAI-specific wording changes in the generator. The directory copy uses attached sheets or CSV, and sends people to Hype for chat photos; it does not require local shell access. It uses the same Hype server, not a separate tool catalog.
+
+Treat the ZIP as a draft until Hype’s sign-in switch. Confirm the authorization, token and dynamic registration endpoints with the live discovery metadata and verify sign-in, tool behavior and the directory review requirements before any approved submission.
+
 ## Reporting problems
 
 Open a GitHub issue describing the problem and how to reproduce it. Never include passwords, tokens or personal data.
