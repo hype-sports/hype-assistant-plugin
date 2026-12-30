@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.141 - 2026-12-30
+
+- The guide no longer promises a single yes: you see every change first and nothing changes until you say yes, and your assistant app may also ask you to confirm a step.
+
 ## 0.1.140 - 2026-12-27
 
 - League and Division Admins can review and save final scores from a screenshot or scorebook photo. Cancelled games are checked against the schedule and left alone; only matched scores are sent, never the photo or private details.

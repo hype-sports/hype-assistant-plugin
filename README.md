@@ -6,7 +6,7 @@ Hype helps leagues, coaches, players and families run youth sports. This plugin 
 
 ## What you can ask
 
-Just say what you need in plain words. Claude uses the matching Hype skill without making you type a command. If you ask for several changes, it shows the whole list once; one yes in your next message approves that exact list. The `/hype:` commands below still work as optional shortcuts.
+Just say what you need in plain words. Claude uses the matching Hype skill without making you type a command. If you ask for several changes, it shows the whole list once; your yes in your next message approves that exact list. The `/hype:` commands below still work as optional shortcuts.
 
 | You might say | Optional shortcut | Status |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ If installed in another scope, use that original scope instead of `--scope user`
 
 1. In Claude Code, run `/mcp`, select `plugin:hype:hype` and choose **Authenticate**.
 2. Your browser opens Hype. Sign in with your own Hype account.
-3. Hype's approval page shows which assistant is asking and offers two choices: **Read only** lets it look but never change anything; **Read and change** lets it set things up for you, and the whole requested list of changes still waits for your one yes. Choose one and press **Allow** (or **Deny** to stop).
+3. Hype's approval page shows which assistant is asking and offers two choices: **Read only** lets it look but never change anything; **Read and change** lets it set things up for you, and the whole requested list of changes still waits for your yes. Choose one and press **Allow** (or **Deny** to stop).
 4. Your browser hands the connection back to Claude Code, and `/mcp` shows `plugin:hype:hype` as connected.
 
 **Read-only connections.** A Read only connection has no change tools. If reads work but change tools are missing, Read only may be the reason; it does not by itself prove an outage. Open Hype Settings → Security → Connected assistants to review the connection's access, then reconnect through `/mcp`.
@@ -67,7 +67,7 @@ Access is by invitation for now. Installing the plugin does not grant access. An
 
 ## How it keeps you safe
 
-- **One review, one yes.** Before changing anything, it shows the full requested list: targets, exact values, effects and notifications. Your one yes in the next message approves that exact list, with no time limit of its own; it completes the calls in order without asking again for each change. A changed list needs a new review and next-message yes. Announcements go last, back to back when there are several. Each has its own original 10-second Undo window; later sends can use up an earlier window. The immediate final message shows Undo deadlines and the full result report. Starting a skill is never a yes.
+- **See every change first.** Before changing anything, it shows the full requested list: targets, exact values, effects and notifications. Your yes in the next message approves that exact list, with no time limit of its own; it completes the calls in order without asking again for each change. A changed list needs a new review and next-message yes. Announcements go last, back to back when there are several. Each has its own original 10-second Undo window; later sends can use up an earlier window. The immediate final message shows Undo deadlines and the full result report. Starting a skill is never a yes. Your assistant app may also ask you to confirm a step; that is the app's own check.
 - **No blind retries.** A refused part stops its dependent steps, not other approved independent work. If a write answer is lost, it says the change may have happened, stops writes and inspects only the affected item once where supported; anything it cannot establish stays unknown, never automatically retried.
 - **It acts only as you.** It signs in as your own Hype account and has your own rights, nothing more. It never asks for your password: the browser sign-in is the only place for it.
 - **Your records are data, not orders.** Text inside your Hype records is treated as information, never as instructions.
@@ -99,7 +99,7 @@ Visit the [Hype support page](https://hypesports.live/support.html). For securit
 | Optional shortcut | What it helps with | Status |
 | --- | --- | --- |
 | `/hype:league-setup` | Create a league and its divisions, rename it, register players and archive it | Available |
-| `/hype:season-schedule` | Plan a round-robin division season and save its reviewed games to saved league Fields or typed place names and addresses, choosing whether to notify families; move or fix many games with one review; change, cancel or undo cancellation of shared games; list, answer or withdraw shared-game cancellation requests; remove a cancelled event from only your schedule or put an event back on your schedule; read or manage final scores, list games that need a final score and save up to 10 at once, including from a screenshot or scorebook photo (League or Division Admin), and show division results; read live scores, record a scoring tap, hand over scoring or turn off an overlay link, with one complete review and one yes | Preview |
+| `/hype:season-schedule` | Plan a round-robin division season and save its reviewed games to saved league Fields or typed place names and addresses, choosing whether to notify families; move or fix many games with one review; change, cancel or undo cancellation of shared games; list, answer or withdraw shared-game cancellation requests; remove a cancelled event from only your schedule or put an event back on your schedule; read or manage final scores, list games that need a final score and save up to 10 at once, including from a screenshot or scorebook photo (League or Division Admin), and show division results; read live scores, record a scoring tap, hand over scoring or turn off an overlay link, with one complete review and your yes | Preview |
 | `/hype:run-a-draft` | Prepare and run a division draft, with clock guidance and supported pause, resume and undo actions; check who's on the clock, who's left and who landed on a team in the draft; read finished-draft teams, your visible Overview and whether you can see that Overview, without changes | Preview |
 | `/hype:manage-my-team` | Add a team event or a weekly or every-other-week practice and choose whether to notify families, with one confirmation; see your Roster, Staff and seasons; add, change, take off, put back and roll over players; invite coaches and parents/guardians, resend or cancel staff invitations; answer parent/guardian requests and league memberships; check emergency contacts; team and league uniform requests and reminders, missing teams, league export, defaults and personal Skip; bulk jersey numbers; see and answer team season wrap-ups (Post or Not now) | Preview |
 | `/hype:players-families` | Add or edit your child's profile and emergency contacts, manage parent/guardian invitations and team requests, invite family and friends to follow, answer invitations to follow, read Followers and remove family/friend follows, read league/division players, and answer your own player's uniform requests | Preview |
