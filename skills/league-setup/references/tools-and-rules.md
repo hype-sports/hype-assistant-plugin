@@ -10,6 +10,7 @@ Use the [workflow](../SKILL.md); see the [worked conversation](../examples/leagu
 | Divisions | `league-divisions-list`, `division-get` | `league-division-create`, including initial teams |
 | Details | `league-get` or `division-get` | `league-update` or `division-update` |
 | Staff | Use `league-staff` | Follow that skill's role choices under the shared list approval |
+| Sign-up Setup | `league-signup-setup-read`, then `league-divisions-list` for divisions without a sign-up choice | `league-signup-setup-save` (the revision just read; never opening, pause, refund date or fee choice); `league-signup-words-publish` for exact consent or refund words after a separate yes |
 | Players | `division-players-lookup` | `division-player-create` (one typed player; two or more use Roster import) |
 | Parents/guardians | `league-player-guardian-invitations-list`, `league-invitation-allowance-get`, then the [required send check](../../../shared/invitation-safeguards.md#player-and-family-invitations) | One checked and approved `league-player-guardian-invitation-create`; use `invite-families` for many parents |
 | Roster import | `division-player-import-preview` or `league-player-import-preview` | Matching `division-player-import` or `league-player-import`, with complete reviewed rows and choices; no invitations |
