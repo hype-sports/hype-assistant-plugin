@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.142 - 2027-01-01
+
+- League setup: a League Admin can set up the league's sign-ups with the assistant: dates and times in the league's own time zone, prices in dollars, family maximum (always asked, with an example), late price, ways to pay and how to pay, which divisions take sign-ups, the optional questions, the families' email, and the consent and refund words exactly as the league wrote them. One read-back and one yes before saving; the words get their own yes.
+- League setup: opening, pausing, the refund date and the online-fee choice stay on the Setup screen. Once sign-ups are scheduled the assistant never changes Opens, and it never presses anything to "check" readiness.
+- League setup: rules for setting up a league for someone else (the league's own contacts, the league's Admins invite everyone else, no family messages under the helper's name), and no players added or imported before a league's sign-ups are over.
+
 ## 0.1.139 - 2026-12-26
 
 - Season scheduling: when a league has no saved Fields, games are saved with a typed place name and address. Saved Fields are still used when the league has them.
